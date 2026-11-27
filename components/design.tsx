@@ -14,9 +14,7 @@ import { useState } from 'react'
 export type Plate = { src: string; w: number; h: number; project: string; caption: string; year: string; tools: string }
 
 export const PLATES: Plate[] = [
-  { src: '/design/mockups/01-hilo.webp', w: 1600, h: 1142, project: 'Hilo', caption: 'iPhone screens', year: '2026', tools: 'Figma' },
-  { src: '/design/mockups/02-hilo.webp', w: 1600, h: 1142, project: 'Hilo', caption: 'Book and pills, iPad', year: '2026', tools: 'Figma' },
-  { src: '/design/mockups/03-hilo-staff.webp', w: 1600, h: 1142, project: 'Hilo', caption: 'Web for care staff', year: '2026', tools: 'Figma' },
+  { src: '/design/mockups/01-hilo.webp', w: 1600, h: 1142, project: 'Hilo', caption: 'The family app: today, health, her books', year: '2026', tools: 'Figma' },
   { src: '/design/mockups/13-stackd.webp', w: 1600, h: 1142, project: 'StackD', caption: 'Components', year: '2026', tools: 'React' },
   { src: '/design/mockups/04-kiblo.webp', w: 1600, h: 1142, project: 'Kiblo', caption: 'Meal plan and trends', year: '2026', tools: 'React Native' },
   { src: '/design/mockups/05-kiblo.webp', w: 1600, h: 1142, project: 'Kiblo', caption: 'Pick the food', year: '2026', tools: 'React Native' },

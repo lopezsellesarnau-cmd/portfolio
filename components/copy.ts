@@ -3,7 +3,7 @@
  * technical content (not filler). What's genuinely missing (users, metrics) is
  * left out, not invented.
  *
- * Positioning since 30 oct 2026: Product Engineer (AI) (before: Full-Stack Developer · Design Engineer). What
+ * Positioning since 27 nov 2026: Product Designer (before: Product Engineer (AI), and Full-Stack Developer · Design Engineer). What
  * the last months were: choosing models and technology, long prompts, and the UX/UI, in AI products. UX work lives on /ux.
  * Arnau's own job tracker showed "software developer" and "full-stack" have the
  * most openings and the fewest senior-only roles; UX/UI is the differentiator,
@@ -14,7 +14,7 @@
 
 export const PROFILE = {
   name: 'Arnau Lopez',
-  role: 'Product Engineer (AI)',
+  role: 'Product Designer',
   eyebrow: '[ 22 · Amsterdam, Netherlands · EU citizen, open to relocation ]',
   hero: 'Building Hilo, an AI voice companion for older people who live alone, in App Store review, with a web app for care organisations. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
   sub: 'TypeScript · React · React Native · Next.js · Supabase · Python · SQL · Claude API · Figma. I decide what to build, design the interface and write the code, and I use AI in loops: conditions first, then rebuild what failed. ~2 years at Deutsche Post / DHL in Germany; based in Spain, EU citizen, open to product engineer and AI product roles across the EU.',
@@ -64,12 +64,12 @@ export const CASES: CaseStudy[] = [
     role: 'Founder',
     tagline: 'AI voice companion for older people · iPhone, iPad and web for care organisations',
     status: { text: 'Founder · in App Store review', tone: 'accent' },
-    tag: 'Cofounder · Product Engineer',
+    tag: 'Founder · Product Designer',
     image: {
-      src: '/design/hilo-board.webp',
+      src: '/design/hilo-01.webp',
       w: 2400,
       h: 1552,
-      alt: 'Hilo: app icon, the bot, the iPhone app and the web for care staff',
+      alt: 'Hilo: the app icon, the Bots, the iPhone app with her books, health and documents, and the web for care staff',
       size: 'large',
     },
     blurb:
@@ -576,7 +576,7 @@ export const CONTACT = {
   eyebrow: 'Netherlands · EU citizen, open to relocation',
   title: "Let's talk",
   cta: 'Email me',
-  note: 'Product Engineer (AI). GitHub, LinkedIn, and CV below.',
+  note: 'Product Designer. GitHub, LinkedIn, and CV below.',
 }
 
 /* ── Skills · Abilities · Milestones — one section, three registers ──────────

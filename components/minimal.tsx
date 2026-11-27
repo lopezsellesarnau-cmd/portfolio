@@ -70,7 +70,7 @@ export function Menu() {
           Arnau Lopez.
         </a>
         <p className="hidden pl-2 text-fg-faint md:block">
-          Product Engineer (AI)
+          Product Designer
           <br />
           I design and build AI products
         </p>
@@ -164,7 +164,7 @@ export function Hero() {
 
         <div className="grid gap-8 px-2 md:grid-cols-2" style={{ transform: 'translateZ(-20px)' }}>
           <div>
-            <p className="font-medium text-ink">Product Engineer (AI)</p>
+            <p className="font-medium text-ink">Product Designer</p>
             <p className="max-w-[46ch] normal-case text-fg-muted">
               I design the interface and write the code. I use AI in loops: conditions first, then rebuild what
               failed. ~2 years at Deutsche Post / DHL in Germany before that.
@@ -200,7 +200,7 @@ export function Portrait() {
       />
       <div className="frame flex justify-end gap-6 text-[12px] uppercase text-ink">
         <span>Arnau Lopez</span>
-        <span className="pr-2">Product Engineer (AI)</span>
+        <span className="pr-2">Product Designer</span>
       </div>
     </section>
   )
