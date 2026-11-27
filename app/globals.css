@@ -820,3 +820,121 @@
     display: block;
   }
 }
+
+/* ── The cover's path (27 nov 2026): a structured trail instead of a loose patch ── */
+
+.cover-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, 118vw);
+  aspect-ratio: 1.6;
+  transform: translate(-50%, -46%);
+}
+
+.cover-path {
+  position: absolute;
+  inset: 0;
+  filter: blur(clamp(26px, 3.6vw, 52px));
+}
+
+.cover-path span {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-path {
+    animation: cover-breathe 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cover-breathe {
+  from { transform: scale(1) rotate(0deg); }
+  to { transform: scale(1.03) rotate(1.2deg); }
+}
+
+/* The title on the trail's dark body */
+.cover-frame .cover-title {
+  left: 47%;
+  top: 27%;
+  transform: none;
+}
+
+/* Phone: a bigger frame, so the trail crosses the screen and the dark body holds the title */
+@media (max-width: 640px) {
+  .cover-frame {
+    width: 220vw;
+    transform: translate(-52%, -46%);
+  }
+  .cover-frame .cover-title {
+    left: 41%;
+    top: 27%;
+    font-size: 12px;
+  }
+  .cover-frame .cover-bot {
+    width: 24px;
+  }
+}
+
+/* ── The drop (27 nov 2026, after MatBurbano's cover) ── */
+
+.cover-drop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-drop {
+    animation: cover-breathe 14s ease-in-out infinite alternate;
+  }
+}
+
+/* The title on the drop's black core (the head, right of centre) */
+.cover-frame .cover-title {
+  left: 56.5%;
+  top: 55%;
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+@media (max-width: 640px) {
+  .cover-frame {
+    width: 175vw;
+    transform: translate(-60%, -46%);
+  }
+  .cover-frame .cover-title {
+    left: 55%;
+    top: 55%;
+    font-size: 11px;
+    letter-spacing: 0.26em;
+  }
+  .cover-frame .cover-title small {
+    letter-spacing: 0.2em;
+  }
+}
+
+/* The drop lies on the floor, like a shadow: tilted back, the Bots and the title stand upright on it */
+.cover-drop {
+  transform-origin: 50% 62%;
+  transform: perspective(1100px) rotateX(48deg) scale(1.18, 1.32);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-drop {
+    animation: cover-floor 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cover-floor {
+  from { transform: perspective(1100px) rotateX(48deg) scale(1.18, 1.32); }
+  to { transform: perspective(1100px) rotateX(46deg) scale(1.2, 1.34) rotate(0.8deg); }
+}
+
+/* The core is softer now: a faint halo keeps the white title readable on the mid tones */
+.cover-frame .cover-title {
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.45), 0 0 2px rgba(0, 0, 0, 0.35);
+}
