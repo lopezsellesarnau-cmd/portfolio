@@ -17,12 +17,9 @@ export const PROFILE = {
   role: 'Product Designer',
   eyebrow: '[ 22 · Amsterdam, Netherlands · EU citizen, open to relocation ]',
   hero: 'Building Hilo, an AI voice companion for older people who live alone, in App Store review, with a web app for care organisations. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
-  sub: 'TypeScript · React · React Native · Next.js · Supabase · Python · SQL · Claude API · Figma. I decide what to build, design the interface and write the code, and I use AI in loops: conditions first, then rebuild what failed. ~2 years at Deutsche Post / DHL in Germany; based in Spain, EU citizen, open to product engineer and AI product roles across the EU.',
+  sub: 'TypeScript · React · React Native · Next.js · Supabase · Python · SQL · Claude API · Figma. I decide what to build, design the interface and write the code, and I use AI in loops: conditions first, then rebuild what failed. ~2 years at Deutsche Post / DHL in Germany; based in the Netherlands, EU citizen, open to product design roles and freelance projects across the EU.',
 }
 
-// The same "long" hero tree as StackD and Aithority (their DotTree uses SEED
-// 315): it ties Arnau's three surfaces into one identity.
-export const HERO_PLANT_SEED = 315
 
 export type CaseStudy = {
   slug: string
@@ -61,10 +58,10 @@ export const CASES: CaseStudy[] = [
     slug: 'hilo',
     index: '01',
     name: 'Hilo',
-    role: 'Founder',
+    role: 'Cofounder & CTO',
     tagline: 'AI voice companion for older people · iPhone, iPad and web for care organisations',
-    status: { text: 'Founder · in App Store review', tone: 'accent' },
-    tag: 'Founder · Product Designer',
+    status: { text: 'Cofounder & CTO · in App Store review', tone: 'accent' },
+    tag: 'Cofounder & CTO · Product Designer',
     image: {
       src: '/design/hilo-01.webp',
       w: 2400,
@@ -73,13 +70,13 @@ export const CASES: CaseStudy[] = [
       size: 'large',
     },
     blurb:
-      'A voice app for older people who live alone. Every day it talks with them, reminds them about their pills and asks them about their life. Their answers become a book of their life for the family, and care organisations get a web app that shows who to call today.',
+      'A voice app for older people who live alone. Every day Hilo calls them for a chat, reminds them about their pills and turns their stories into books for the family. The family also gets their health, encrypted documents and voice calls in one app, and care organisations get a web app that shows who to call today.',
     why:
       'Many older people live alone, and their families call to ask the same things: how are you, did you take your pills. Kiblo, TRACE and SMASH were built first and looked for users later. Hilo started the other way round: the customer first, then the code.',
     what:
       'A daily voice talk with one big button, pill reminders inside the talk, and a book of their life written only with their words. The family gets one sentence about each talk and approves every story. For organisations: a daily list of who to call and why, a page per person and monthly reports with a validated loneliness scale (UCLA-3).',
     built:
-      'Solo. Designed in Figma, built with Expo, React Native and TypeScript, plus a web app for families and one for care staff. Supabase in Frankfurt with row level security. A Deno Edge Function runs the talk: Claude Haiku 5.5 for the conversation, Azure for the voice, Claude Sonnet 5.5 writes the story in the background.',
+      'I design and build it; Filippo leads the business and Juna joins on design. Designed in Figma, built with Expo, React Native and TypeScript, plus a web app for families and one for care staff. Supabase in Frankfurt with row level security. A Deno Edge Function runs the talk: Claude Haiku 5.5 for the conversation, Azure for the voice, Claude Sonnet 5.5 writes the story in the background.',
     decisions: [
       {
         title: 'Staff see signals, never the conversation',
@@ -107,7 +104,7 @@ export const CASES: CaseStudy[] = [
           'Tokens and voice characters are counted per person and day, and a daily limit per plan is checked on the server before a new talk starts.',
       },
     ],
-    stack: ['React Native', 'TypeScript', 'Supabase', 'Claude API', 'Azure Speech', 'Expo'],
+    stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Claude API', 'LiveKit', 'Azure Speech'],
     seed: 507,
     data: [
       'Monthly report for care organisations: people who talk 4+ days a week, pills confirmed, alerts solved the same day, and loneliness on the UCLA-3 scale.',
@@ -132,7 +129,7 @@ export const CASES: CaseStudy[] = [
       size: 'large',
     },
     blurb:
-      'A store of 18 animated interface components. Each one comes as React code and as a Figma file. Some are free and the rest are paid, and developers can also get them straight from their AI agent.',
+      'A store of animated interface components that keeps growing. Each one comes as React code and as a Figma file. Some are free and the rest are paid, and developers can also get them straight from their AI agent.',
     why:
       'Designers and developers keep rebuilding the same small pieces of interface, and most free components look the same. I wanted a few with more care in the motion, ready in both Figma and code.',
     what:
@@ -305,7 +302,7 @@ export const CASES: CaseStudy[] = [
     slug: 'f1-strategy-agent',
     index: '06',
     name: 'F1 Strategy Agent',
-    role: 'Founder',
+    role: 'Solo project',
     tagline: 'ML race strategy — open-sourced after viewers asked for the code',
     status: { text: 'Open source · public repo', tone: 'ok' },
     tag: 'Machine Learning',
@@ -385,7 +382,7 @@ export const CASES: CaseStudy[] = [
     slug: 'ukraine-war-tracker',
     index: '08',
     name: 'Ukraine War Tracker',
-    role: 'Founder',
+    role: 'Solo project',
     tagline: 'Daily Russian losses in the war in Ukraine, as a quiet report',
     status: { text: 'Live · updated daily', tone: 'ok' },
     tag: 'Data · Software Engineer',
@@ -635,4 +632,16 @@ export const MILESTONES: Milestone[] = [
   { date: 'Sep 2026', title: 'Kiblo live on the App Store (US & Canada)', detail: 'Approved and released after one revision.' },
   { date: 'Oct 2026', title: 'Started Hilo', detail: 'AI voice companion for older people. iPhone and iPad in App Store review, and a web app for care organisations.' },
   { date: 'Oct 2026', title: 'Open Agent Hackathon 2026', detail: 'Built Casa in 6 days with a remote team of three: agents that check a rental listing before you pay.' },
+  { date: 'Nov 2026', title: 'StackD, a UI component store', detail: 'Components with React code and Figma files, free and paid, at stackd.codes.' },
+  { date: 'Nov 2026', title: 'Hilo in App Store review', detail: 'Cofounder & CTO, with Filippo. iPhone app for families and their parents, and a web app for care staff.' },
 ]
+/**
+ * One strong, readable highlighter per project (redesign 27 nov 2026, vault Portfolio/08-rediseno-indice-plan).
+ * The index paints each name with its band; the cover's blurred shape mixes them. Minor projects have none (grey).
+ */
+export const PROJECT_COLORS: Record<string, { band: string; text: string }> = {
+  hilo: { band: '#9ED48C', text: '#141310' },
+  stackd: { band: '#E2463C', text: '#FFFFFF' },
+  aithority: { band: '#F3C741', text: '#141310' },
+  kiblo: { band: '#6DC6CF', text: '#141310' },
+}

@@ -1,19 +1,21 @@
-import { About, Contact, Hero, Menu, Milestones, Portrait, Quote, Work } from '@/components/minimal'
+import { Cover } from '@/components/cover'
+import { Paths } from '@/components/paths'
+import { ProjectIndex } from '@/components/project-index'
+import { ContactPage, MilestonesPage } from '@/components/closing'
+import { Menu } from '@/components/minimal'
 
 export default function Home() {
   return (
     <>
       <Menu />
       <main id="contenido" className="relative z-10">
-        <Hero />
-        <Portrait />
-        <Work />
-        <Quote />
-        <Milestones />
-        <About />
+        <Cover />
+        <Paths />
+        <ProjectIndex />
+        <MilestonesPage />
       </main>
       <div className="relative z-10">
-        <Contact />
+        <ContactPage />
       </div>
     </>
   )

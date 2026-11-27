@@ -231,3 +231,592 @@
   .tree-live .meter-fill { animation: none; }
   .tree-live .wave-bar { animation: none; }
 }
+
+/* ── Cover (redesign 27 nov 2026, step 1) ─────────────────────────────── */
+
+.cover {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 560px;
+  /* Only clipped sideways: the blur fades out above and below, never cut in a straight line */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* The comet: coloured patches and a dark core, all blurred into one soft shape */
+.cover-shape {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(1100px, 120vw);
+  aspect-ratio: 2.1;
+  transform: translate(-50%, -50%) rotate(16deg);
+  filter: blur(clamp(34px, 5vw, 70px));
+  opacity: 0.95;
+}
+
+.cover-shape span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.cover-core {
+  left: 40%;
+  top: 40%;
+  width: 34%;
+  height: 32%;
+  background: #141310;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-shape {
+    animation: cover-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cover-drift {
+  from { transform: translate(-50%, -50%) rotate(16deg) scale(1); }
+  to { transform: translate(-51%, -49%) rotate(19deg) scale(1.04); }
+}
+
+.cover-bot {
+  position: absolute;
+  width: clamp(22px, 2.6vw, 34px);
+  aspect-ratio: 1;
+}
+
+.cover-bot svg {
+  display: block;
+}
+
+/* The title sits on the dark core, white, wide-spaced mono caps */
+.cover-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-6%, -30%);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.32em;
+  color: #fff;
+}
+
+.cover-title small {
+  margin-top: 0.6em;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.cover-corner {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #141310;
+}
+
+.cover-bl { left: var(--edge); bottom: 1.75rem; }
+.cover-br { right: var(--edge); bottom: 1.75rem; color: rgba(20, 19, 16, 0.55); }
+.cover-next { left: 50%; bottom: 1.75rem; transform: translateX(-50%); color: rgba(20, 19, 16, 0.55); }
+.cover-next:hover { color: #141310; }
+
+/* Phone: the shape a bit bigger, the title centred on it */
+@media (max-width: 640px) {
+  .cover-shape { width: 170vw; top: 50%; }
+  .cover-title { transform: translate(-50%, -40%); font-size: 14px; }
+  .cover-br { display: none; }
+}
+
+.cover-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(300px, 30vw, 440px);
+  height: clamp(190px, 18vw, 260px);
+  transform: translate(-22%, -46%) rotate(16deg);
+  border-radius: 50%;
+  background: #141310;
+  filter: blur(clamp(28px, 3vw, 44px));
+  opacity: 0.92;
+}
+
+@media (max-width: 640px) {
+  .cover-glow {
+    width: 300px;
+    height: 200px;
+    transform: translate(-50%, -48%) rotate(16deg);
+  }
+}
+
+/* ── The two paths (redesign 27 nov 2026, step 2) ────────────────────── */
+
+.paths {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6rem;
+  padding-bottom: 2rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: #141310;
+}
+
+.paths-top,
+.paths-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.paths-top a,
+.paths-foot a {
+  color: rgba(20, 19, 16, 0.55);
+}
+
+.paths-top a:hover,
+.paths-foot a:hover {
+  color: #141310;
+}
+
+/* The sentence: wide-spaced mono caps that lead the eye across the page */
+.paths-lead {
+  margin: clamp(3rem, 9vh, 6rem) 0 0;
+  padding: 0 0.5rem;
+  font-size: clamp(18px, 2.3vw, 32px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.32em;
+}
+
+.paths-split {
+  margin-top: clamp(2.5rem, 7vh, 5rem);
+  padding: 0 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+@media (min-width: 900px) {
+  .paths-split {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .paths-profile {
+    padding-left: clamp(0px, 12vw, 220px);
+  }
+}
+
+/* Each phrase stays on one line */
+.paths-split > * {
+  white-space: nowrap;
+}
+
+.paths-split p {
+  margin: 0;
+}
+
+.paths-ifnot {
+  color: rgba(20, 19, 16, 0.55);
+}
+
+/* "This is my work" is the shortcut: the only black band on the page */
+.paths-work {
+  justify-self: start;
+  padding: 0.25em 0.5em;
+  background: #141310;
+  color: #fff;
+}
+
+.paths-work:hover {
+  background: #2b2820;
+}
+
+/* The profile: three short columns of grey mono, like the reference */
+.paths-cols {
+  margin: clamp(2rem, 6vh, 4rem) 0;
+  padding: 0 0.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .paths-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.paths-cols p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: rgba(20, 19, 16, 0.6);
+}
+
+.paths-foot {
+  margin-top: auto;
+}
+
+.paths-foot p {
+  margin: 0;
+  color: rgba(20, 19, 16, 0.55);
+}
+
+.paths-foot b {
+  color: #141310;
+}
+
+/* ── The index (redesign 27 nov 2026, step 3) ────────────────────────── */
+
+.pindex {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6rem;
+  padding-bottom: 2rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: #141310;
+}
+
+.pindex-hint {
+  color: rgba(20, 19, 16, 0.45);
+}
+
+.pindex-body {
+  margin: clamp(2.5rem, 7vh, 4.5rem) 0;
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .pindex-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 4rem;
+  }
+}
+
+.pindex-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.pindex-list a {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 3.5rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: inherit;
+}
+
+.pindex-year {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: rgba(20, 19, 16, 0.35);
+}
+
+.pindex-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+/* The name: wide caps on its highlighter band */
+.pindex-name {
+  padding: 0.1em 0.35em 0.05em;
+  margin-left: -0.35em;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  line-height: 1.3;
+  transition: filter 0.15s;
+}
+
+.pindex-main i {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 15px;
+  color: rgba(20, 19, 16, 0.75);
+}
+
+.pindex-stars {
+  justify-self: end;
+  font-size: 16px;
+  letter-spacing: 0.25em;
+}
+
+.pindex-list a:hover .pindex-name {
+  filter: brightness(0.92);
+}
+
+.pindex-list a:hover i {
+  color: #141310;
+}
+
+/* Hilo and StackD: bigger */
+.is-featured .pindex-name {
+  font-size: clamp(20px, 2.2vw, 30px);
+}
+
+.is-featured .pindex-main i {
+  font-size: clamp(15px, 1.3vw, 18px);
+}
+
+.is-featured {
+  padding-bottom: 0.4rem;
+}
+
+/* The minor ones: grey, no band (like the reference) */
+.is-minor .pindex-name {
+  color: rgba(20, 19, 16, 0.35);
+}
+
+.is-minor .pindex-main i,
+.is-minor .pindex-stars {
+  color: rgba(20, 19, 16, 0.32);
+}
+
+.is-minor a:hover .pindex-name,
+.is-minor a:hover i,
+.is-minor a:hover .pindex-stars {
+  color: #141310;
+}
+
+/* The summary box */
+.pindex-box {
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: #f5f5f3;
+  display: grid;
+  gap: 0.9rem;
+  font-size: 13px;
+}
+
+.pindex-box p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.pindex-box span {
+  font-weight: 700;
+}
+
+.pindex-box i {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 15px;
+}
+
+.pindex-box em {
+  font-style: normal;
+  letter-spacing: 0.25em;
+}
+
+.pindex-box-gap {
+  margin-top: 0.6rem !important;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(20, 19, 16, 0.1);
+}
+
+@media (max-width: 640px) {
+  .pindex-list a {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+  }
+  .pindex-year {
+    display: none;
+  }
+  .pindex-name {
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Index, editorial (27 nov): every project the same size, smaller type */
+.pindex-list {
+  gap: 1.05rem;
+}
+
+.pindex-name,
+.is-featured .pindex-name {
+  font-size: 12px;
+  letter-spacing: 0.32em;
+}
+
+.pindex-main i,
+.is-featured .pindex-main i {
+  font-size: 13px;
+}
+
+.is-featured {
+  padding-bottom: 0;
+}
+
+.pindex-year {
+  font-size: 11px;
+}
+
+.pindex-stars {
+  font-size: 13px;
+}
+
+.pindex-box {
+  font-size: 12px;
+  gap: 0.75rem;
+}
+
+.pindex-box i {
+  font-size: 13px;
+}
+
+/* ── Milestones and contact (redesign 27 nov 2026, step 4) ───────────── */
+
+#milestones,
+#contact {
+  min-height: auto;
+  padding-top: 7rem;
+  gap: 0;
+}
+
+.close-list {
+  list-style: none;
+  margin: clamp(2.5rem, 6vh, 4rem) 0;
+  padding: 0 0.5rem;
+  display: grid;
+  gap: 1.05rem;
+}
+
+.close-list li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.close-list b {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.close-list i {
+  max-width: 70ch;
+  font-size: 13px;
+  color: rgba(20, 19, 16, 0.6);
+}
+
+/* Three ways in */
+.close-paths {
+  margin: clamp(2.5rem, 6vh, 4rem) 0 2.5rem;
+  padding: 0 0.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .close-paths {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.close-who {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+
+.close-what {
+  margin: 0.6rem 0 0;
+  max-width: 38ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(20, 19, 16, 0.6);
+}
+
+.close-links {
+  margin: 0.8rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.close-links a {
+  border-bottom: 1px solid rgba(20, 19, 16, 0.25);
+}
+
+.close-links a:hover {
+  border-color: #141310;
+}
+
+.close-card {
+  margin: 0 0 3rem;
+  padding: 1.5rem 1.75rem;
+  background: #f5f5f3;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 12px;
+}
+
+@media (min-width: 900px) {
+  .close-card {
+    width: 420px;
+  }
+}
+
+.close-card div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+
+.close-card dt {
+  color: rgba(20, 19, 16, 0.45);
+  letter-spacing: 0.12em;
+}
+
+.close-card dd {
+  margin: 0;
+}
+
+.close-card a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .close-list li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .close-list .pindex-year {
+    display: block;
+  }
+}
