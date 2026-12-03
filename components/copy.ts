@@ -16,7 +16,7 @@ export const PROFILE = {
   name: 'Arnau Lopez',
   role: 'Product Designer',
   eyebrow: '[ 22 · Amsterdam, Netherlands · EU citizen, open to relocation ]',
-  hero: 'Building Hilo, an AI voice companion for older people who live alone, in App Store review, with a web app for care organisations. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
+  hero: 'Building Hilo, an AI voice companion for older people who live alone, live on the App Store, with a web app for care organisations. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
   sub: 'TypeScript · React · React Native · Next.js · Supabase · Python · SQL · Claude API · Figma. I decide what to build, design the interface and write the code, and I use AI in loops: conditions first, then rebuild what failed. ~2 years at Deutsche Post / DHL in Germany; based in the Netherlands, EU citizen, open to product design roles and freelance projects across the EU.',
 }
 
@@ -60,7 +60,7 @@ export const CASES: CaseStudy[] = [
     name: 'Hilo',
     role: 'Cofounder & CTO',
     tagline: 'AI voice companion for older people · iPhone, iPad and web for care organisations',
-    status: { text: 'Cofounder & CTO · in App Store review', tone: 'accent' },
+    status: { text: 'Cofounder & CTO · Live on the App Store', tone: 'ok' },
     tag: 'Cofounder & CTO · Product Designer',
     image: {
       src: '/design/hilo-01.webp',
@@ -110,8 +110,8 @@ export const CASES: CaseStudy[] = [
       'Monthly report for care organisations: people who talk 4+ days a week, pills confirmed, alerts solved the same day, and loneliness on the UCLA-3 scale.',
       'Research: in Cádiz (2020), 32% of calls to the alarm-button service were people who wanted to talk, not emergencies; 60% of users lived alone.',
     ],
-    link: 'https://hilo-web.vercel.app',
-    linkLabel: 'Open landing',
+    link: 'https://apps.apple.com/app/id6822277860',
+    linkLabel: 'Open on the App Store',
   },
   {
     slug: 'stackd',
@@ -630,10 +630,11 @@ export const MILESTONES: Milestone[] = [
   { date: '2024–2026', title: '~2 years at Deutsche Post / DHL, Paderborn', detail: 'Full-time logistics operations in the DACH region. Alongside it, my own Shopify store for the Netherlands and Germany.' },
   { date: 'May 2026', title: 'Cofounded and developed Aithority', detail: 'EU AI Act compliance SaaS, accepted into Lanzadera. Tested with accelerator companies such as LaiaDesk. Until Oct 2026.' },
   { date: 'Sep 2026', title: 'Kiblo live on the App Store (US & Canada)', detail: 'Approved and released after one revision.' },
-  { date: 'Oct 2026', title: 'Started Hilo', detail: 'AI voice companion for older people. iPhone and iPad in App Store review, and a web app for care organisations.' },
+  { date: 'Oct 2026', title: 'Started Hilo', detail: 'AI voice companion for older people. An iPhone and iPad app, and a web app for care organisations.' },
   { date: 'Oct 2026', title: 'Open Agent Hackathon 2026', detail: 'Built Casa in 6 days with a remote team of three: agents that check a rental listing before you pay.' },
   { date: 'Nov 2026', title: 'StackD, a UI component store', detail: 'Components with React code and Figma files, free and paid, at stackd.codes.' },
   { date: 'Nov 2026', title: 'Hilo in App Store review', detail: 'Cofounder & CTO, with Filippo. iPhone app for families and their parents, and a web app for care staff.' },
+  { date: 'Dec 2026', title: 'Hilo live on the App Store', detail: 'iPhone and iPad, in English, Spanish and Dutch.' },
 ]
 /**
  * One strong, readable highlighter per project (redesign 27 nov 2026, vault Portfolio/08-rediseno-indice-plan).
