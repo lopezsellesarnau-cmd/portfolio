@@ -18,7 +18,7 @@ type Entry = { slug: string; year: string; nomenclature: string; stars: 1 | 2 | 
 
 // Order of the index: the main projects first
 const ENTRIES: Entry[] = [
-  { slug: 'hilo', year: '2026', nomenclature: 'AI voice companion · Cofounder & CTO', stars: 2, featured: true },
+  { slug: 'hilo', year: '2026', nomenclature: 'Family care app · Cofounder & CTO', stars: 3, featured: true },
   { slug: 'stackd', year: '2026', nomenclature: 'UI component store · Founder', stars: 3, featured: true },
   { slug: 'aithority', year: '2026', nomenclature: 'EU AI Act compliance SaaS · Cofounder', stars: 2 },
   { slug: 'kiblo', year: '2026', nomenclature: 'Pet-food iOS app · Founder', stars: 3 },
@@ -58,6 +58,17 @@ export function ProjectIndex() {
   const open = openSlug ? CASES.find((c) => c.slug === openSlug) ?? null : null
   const count = (n: number) => ENTRIES.filter((e) => e.stars === n).length
   const cofounded = ENTRIES.filter((e) => e.nomenclature.includes('Cofounder')).length
+  // Previous / next in the order of the index, for the card's foot
+  const shown = ENTRIES.filter((e) => CASES.some((c) => c.slug === e.slug))
+  const nav = (slug: string) => {
+    const i = shown.findIndex((e) => e.slug === slug)
+    const at = (j: number) => {
+      const e = shown[j]
+      const c = e && CASES.find((x) => x.slug === e.slug)
+      return c ? { slug: c.slug, name: c.name } : undefined
+    }
+    return { pos: i + 1, total: shown.length, year: shown[i]?.year, prev: at(i - 1), next: at(i + 1) }
+  }
 
   return (
     <section id="work" aria-label="Work" className="pindex frame">
@@ -123,7 +134,19 @@ export function ProjectIndex() {
         <p>HILO AND STACKD FIRST</p>
       </div>
 
-      {open && createPortal(<ProjectCard caso={open} onClose={close} />, document.body)}
+      {open &&
+        createPortal(
+          <ProjectCard
+            caso={open}
+            onClose={close}
+            nav={nav(open.slug)}
+            onGo={(slug) => {
+              setOpenSlug(slug)
+              history.replaceState(null, '', `#${slug}`)
+            }}
+          />,
+          document.body,
+        )}
     </section>
   )
 }

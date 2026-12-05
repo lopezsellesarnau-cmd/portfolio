@@ -938,3 +938,223 @@
 .cover-frame .cover-title {
   text-shadow: 0 0 14px rgba(0, 0, 0, 0.45), 0 0 2px rgba(0, 0, 0, 0.35);
 }
+
+/* ── A project's card (redesign 5 dec 2026): a full-screen sheet in the index's system ─────────────────── */
+
+.pcard {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: #fff;
+  outline: none;
+  animation: pcard-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard {
+    animation: none;
+  }
+}
+.pcard-sheet {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: #141310;
+}
+.pcard-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: -2rem 0 0;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  background: linear-gradient(#fff 70%, rgba(255, 255, 255, 0));
+}
+.pcard-top p,
+.pcard-foot p {
+  margin: 0;
+}
+.pcard-dim {
+  color: rgba(20, 19, 16, 0.45);
+}
+.pcard-close,
+.pcard-foot button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: #141310;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.pcard-close:hover,
+.pcard-foot button:hover {
+  opacity: 0.6;
+}
+
+/* The head: the name big on its band, the tagline, the facts box */
+.pcard-head {
+  margin-top: clamp(2.5rem, 8vh, 5rem);
+  padding: 0 0.5rem;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .pcard-head {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+  }
+}
+.pcard-name {
+  display: inline-block;
+  margin: 0 0 0 -0.3em;
+  font-size: clamp(30px, 5.4vw, 72px);
+  letter-spacing: 0.22em;
+  line-height: 1.15;
+  padding: 0.08em 0.3em 0.02em;
+}
+.pcard-tagline {
+  margin: 1.4rem 0 0;
+  max-width: 30ch;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.3;
+  color: rgba(20, 19, 16, 0.8);
+}
+.pcard-link {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.pcard-link:hover {
+  opacity: 0.6;
+}
+.pcard-facts {
+  margin: 0;
+}
+.pcard-facts div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.pcard-facts dt {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(20, 19, 16, 0.5);
+}
+.pcard-facts dd {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+}
+.pcard-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-style: normal !important;
+}
+.pcard-stack span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background: #fff;
+  padding: 0.2rem 0.5rem;
+}
+
+/* The pictures */
+.pcard-media {
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+/* Numbered sections, readable type */
+.pcard-blocks {
+  margin-top: clamp(3rem, 9vh, 6rem);
+  padding: 0 0.5rem;
+  display: grid;
+  gap: clamp(2.5rem, 6vh, 4rem);
+}
+.pcard-block {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(20, 19, 16, 0.1);
+}
+@media (min-width: 900px) {
+  .pcard-block {
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+}
+.pcard-block h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+.pcard-block h3 span {
+  color: rgba(20, 19, 16, 0.4);
+  margin-right: 0.6rem;
+}
+.pcard-body {
+  max-width: 62ch;
+  font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(20, 19, 16, 0.78);
+  display: grid;
+  gap: 1.1rem;
+}
+.pcard-body p {
+  margin: 0;
+}
+.pcard-decisions,
+.pcard-data {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+.pcard-decisions li {
+  padding-left: 1.2rem;
+  position: relative;
+}
+.pcard-decisions li::before {
+  content: '*';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono), monospace;
+  color: rgba(20, 19, 16, 0.4);
+}
+.pcard-decisions b {
+  color: #141310;
+  font-weight: 600;
+}
+
+/* Previous / next, like every frame's foot */
+.pcard-foot {
+  margin-top: clamp(4rem, 12vh, 8rem);
+  align-items: baseline;
+}
+.pcard-foot p {
+  text-align: center;
+}

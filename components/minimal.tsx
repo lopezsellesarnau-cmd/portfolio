@@ -15,6 +15,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import {
   CASES,
+  PROJECT_COLORS,
   type CaseStudy,
 } from './copy'
 import { PLATES, type Plate } from './design'
@@ -108,80 +109,66 @@ export function Menu() {
 const platesOf = (c: CaseStudy) => PLATES.filter((p) => p.project === c.name)
 const n2 = (i: number) => String(i + 1).padStart(2, '0')
 
-/** The small framed picture: first mockup of the project, or its name when there is none yet. */
-function Thumb({ caso }: { caso: CaseStudy }) {
-  const plate = platesOf(caso)[0]
-  return (
-    <div className="relative aspect-[1600/1142] w-[150px] overflow-hidden bg-card md:w-[200px]">
-      {plate ? (
-        <Image key={plate.src} src={plate.src} alt={`${caso.name}: ${plate.caption}`} fill sizes="200px" className="object-cover" />
-      ) : (
-        <span className="absolute inset-0 grid place-items-center text-fg-faint">
-          [ {caso.index} ] {caso.name}
-        </span>
-      )}
-    </div>
-  )
-}
+export type CardNav = { pos: number; total: number; year?: string; prev?: { slug: string; name: string }; next?: { slug: string; name: string } }
 
-function Block({ n, label, children, meta }: { n: number; label: string; children: React.ReactNode; meta?: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[7rem_1fr] gap-x-4 md:grid-cols-[1fr_2fr_1fr]">
-      <p className="text-ink">
-        [ {n2(n)} ] {label}
-      </p>
-      <div className="max-w-[64ch] normal-case">{children}</div>
-      {meta && <div className="col-start-2 mt-2 md:col-start-3 md:mt-0">{meta}</div>}
-    </div>
-  )
-}
-
-export function ProjectCard({ caso, onClose }: { caso: CaseStudy; onClose: () => void }) {
+/**
+ * A project's card (redesign 5 dec 2026): a full-screen sheet in the same system as the index. Mono caps rows at the
+ * top and bottom (like every frame), the name big on its highlighter band, the tagline in serif italic, a grey facts
+ * box like the index's summary, the pictures, then numbered sections in readable type. Previous / next at the foot.
+ */
+export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onClose: () => void; nav?: CardNav; onGo?: (slug: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   /** The mockup shown large in the centre; Escape closes it first, then the card. */
   const [zoom, setZoom] = useState<Plate | null>(null)
 
   useEffect(() => {
     ref.current?.focus()
+    ref.current?.scrollTo(0, 0)
+  }, [caso.slug])
+
+  // The page under the sheet doesn't scroll while it's open
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
   }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      if (zoom) setZoom(null)
-      else onClose()
+      if (e.key === 'Escape') {
+        if (zoom) setZoom(null)
+        else onClose()
+      }
+      if (zoom || !onGo) return
+      if (e.key === 'ArrowRight' && nav?.next) onGo(nav.next.slug)
+      if (e.key === 'ArrowLeft' && nav?.prev) onGo(nav.prev.slug)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [onClose, zoom])
+  }, [onClose, onGo, nav, zoom])
 
   const plates = platesOf(caso)
-  const blocks: { label: string; body: React.ReactNode; meta?: React.ReactNode }[] = [
-    { label: 'What', body: caso.blurb, meta: `[ ${caso.status.text} ]` },
-    { label: 'Why', body: caso.why },
-    ...(caso.team ? [{ label: 'Team', body: caso.team }] : []),
-    ...(caso.usedBy ? [{ label: 'Used by', body: caso.usedBy }] : []),
+  const color = PROJECT_COLORS[caso.slug]
+  const blocks: { label: string; body: React.ReactNode }[] = [
+    { label: 'What', body: <p>{caso.blurb}</p> },
+    { label: 'Why', body: <p>{caso.why}</p> },
+    ...(caso.team ? [{ label: 'Team', body: <p>{caso.team}</p> }] : []),
+    ...(caso.usedBy ? [{ label: 'Used by', body: <p>{caso.usedBy}</p> }] : []),
     {
       label: 'Engineering',
       body: (
-        <div className="space-y-3">
+        <>
           <p>{caso.built}</p>
-          <ul className="space-y-3">
+          <ol className="pcard-decisions">
             {caso.decisions.slice(0, 3).map((d) => (
               <li key={d.title}>
-                <span className="text-ink">{d.title.replace(/\.$/, '')}.</span>{' '}
-                <span className="text-fg-muted">{d.detail}</span>
+                <b>{d.title.replace(/\.$/, '')}.</b> {d.detail}
               </li>
             ))}
-          </ul>
-        </div>
-      ),
-      meta: (
-        <ul className="uppercase">
-          {caso.stack.slice(0, 6).map((s) => (
-            <li key={s}>[ {s} ]</li>
-          ))}
-        </ul>
+          </ol>
+        </>
       ),
     },
     ...(caso.data?.length
@@ -189,7 +176,7 @@ export function ProjectCard({ caso, onClose }: { caso: CaseStudy; onClose: () =>
           {
             label: 'Data',
             body: (
-              <ul className="space-y-3">
+              <ul className="pcard-data">
                 {caso.data.map((d) => (
                   <li key={d}>{d}</li>
                 ))}
@@ -198,81 +185,108 @@ export function ProjectCard({ caso, onClose }: { caso: CaseStudy; onClose: () =>
           },
         ]
       : []),
-    ...(caso.link
-      ? [
-          {
-            label: 'Link',
-            body: (
-              <a href={caso.link} {...ext(caso.link)} className="underline decoration-fg-ghost underline-offset-2 hover:text-accent">
-                ↗ {caso.linkLabel ?? 'Open'}
-              </a>
-            ),
-          },
-        ]
-      : []),
   ]
 
-  const big = caso.image?.size === 'large'
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/10 px-4" onClick={onClose}>
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-label={caso.name}
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-[min(1100px,100%)] overflow-y-auto bg-paper px-5 py-5 text-[11px] leading-[1.45] text-fg-muted shadow-[0_0_0_1px_rgba(20,19,16,0.08)] outline-none md:px-6"
-      >
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <p className="text-ink">
-              [ {caso.index} ] {caso.name}
-            </p>
-            <p>{caso.role}</p>
-            <p className="mt-6 max-w-[32ch]">{caso.tagline}</p>
-          </div>
-          <div className="flex flex-col items-end gap-3">
-            <button type="button" onClick={onClose} aria-label="Close" className="text-fg-faint transition-colors hover:text-ink">
-              [ Close ]
-            </button>
-            {FLOWS[caso.slug] ? null : caso.image ? (
-              <Image
-                src={caso.image.src}
-                alt={caso.image.alt}
-                width={caso.image.w}
-                height={caso.image.h}
-                sizes={big ? '(min-width: 1100px) 640px, 60vw' : '200px'}
-                className={`h-auto ${big ? 'w-[min(640px,60vw)]' : 'w-[150px] md:w-[200px]'}`}
-              />
-            ) : (
-              <Thumb caso={caso} />
-            )}
-          </div>
+    <div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label={caso.name}
+      tabIndex={-1}
+      className="pcard"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}>
+      <div className="pcard-sheet frame">
+        <div className="paths-top pcard-top">
+          <p>
+            INDEX <span className="pcard-dim">/ {caso.index}</span>
+          </p>
+          <button type="button" onClick={onClose} className="pcard-close">
+            CLOSE <span className="pcard-dim">· ESC</span>
+          </button>
         </div>
 
-        <Showcase slug={caso.slug} name={caso.name} plates={plates} onZoom={setZoom} />
-
-        {caso.video && (
-          <div className="mt-8 aspect-video w-full bg-card">
-            <iframe
-              src={caso.video}
-              title={`${caso.name} demo video`}
-              loading="lazy"
-              allow="encrypted-media; picture-in-picture"
-              allowFullScreen
-              className="h-full w-full border-0"
-            />
+        <header className="pcard-head">
+          <div>
+            <h2 className="pindex-name pcard-name" style={color ? { background: color.band, color: color.text } : undefined}>
+              {caso.name.toUpperCase()}
+            </h2>
+            <p className="pcard-tagline">{caso.tagline}</p>
+            {caso.link && (
+              <a href={caso.link} {...ext(caso.link)} className="pcard-link">
+                {(caso.linkLabel ?? 'Open').toUpperCase()} ↗
+              </a>
+            )}
           </div>
-        )}
+          <dl className="pindex-box pcard-facts">
+            <div>
+              <dt>Role</dt>
+              <dd>{caso.role}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{caso.status.text}</dd>
+            </div>
+            {nav?.year && (
+              <div>
+                <dt>Year</dt>
+                <dd>{nav.year}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Stack</dt>
+              <dd className="pcard-stack">
+                {caso.stack.slice(0, 6).map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </header>
 
-        <div className="mt-20 space-y-10 md:mt-28">
+        <div className="pcard-media">
+          {FLOWS[caso.slug] ? null : caso.image ? (
+            <Image src={caso.image.src} alt={caso.image.alt} width={caso.image.w} height={caso.image.h} sizes="(min-width: 1200px) 1100px, 92vw" className="h-auto w-full" />
+          ) : null}
+          <Showcase slug={caso.slug} name={caso.name} plates={plates} onZoom={setZoom} />
+          {caso.video && (
+            <div className="mt-8 aspect-video w-full bg-card">
+              <iframe src={caso.video} title={`${caso.name} demo video`} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full border-0" />
+            </div>
+          )}
+        </div>
+
+        <div className="pcard-blocks">
           {blocks.map((b, i) => (
-            <Block key={b.label} n={i} label={b.label} meta={b.meta}>
-              {b.body}
-            </Block>
+            <section key={b.label} className="pcard-block">
+              <h3>
+                <span>{n2(i)}</span> {b.label.toUpperCase()}
+              </h3>
+              <div className="pcard-body">{b.body}</div>
+            </section>
           ))}
+        </div>
+
+        <div className="paths-foot pcard-foot">
+          {nav?.prev && onGo ? (
+            <button type="button" onClick={() => onGo(nav.prev!.slug)}>
+              ← {nav.prev.name.toUpperCase()}
+            </button>
+          ) : (
+            <span />
+          )}
+          <p>
+            <b>PROJECT</b> {nav ? `${String(nav.pos).padStart(2, '0')}/${String(nav.total).padStart(2, '0')}` : caso.index}
+          </p>
+          {nav?.next && onGo ? (
+            <button type="button" onClick={() => onGo(nav.next!.slug)}>
+              {nav.next.name.toUpperCase()} →
+            </button>
+          ) : (
+            <span />
+          )}
         </div>
       </div>
 
@@ -282,21 +296,13 @@ export function ProjectCard({ caso, onClose }: { caso: CaseStudy; onClose: () =>
           onClick={(e) => {
             e.stopPropagation()
             setZoom(null)
-          }}
-        >
-          <Image
-            src={zoom.src}
-            alt={`${caso.name}: ${zoom.caption}`}
-            width={zoom.w}
-            height={zoom.h}
-            sizes="90vw"
-            className="h-auto max-h-[82vh] w-auto max-w-[min(1400px,92vw)]"
-          />
-          <p className="flex w-full max-w-[min(1400px,92vw)] justify-between text-[11px] text-fg-dim">
+          }}>
+          <Image src={zoom.src} alt={`${caso.name}: ${zoom.caption}`} width={zoom.w} height={zoom.h} sizes="90vw" className="h-auto max-h-[82vh] w-auto max-w-[min(1400px,92vw)]" />
+          <p className="paths-foot w-full max-w-[min(1400px,92vw)]">
             <span>
-              [ {caso.index} ] {caso.name} · {zoom.caption}
+              {caso.name.toUpperCase()} · {zoom.caption.toUpperCase()}
             </span>
-            <span>[ Close ]</span>
+            <span>CLOSE</span>
           </p>
         </div>
       )}

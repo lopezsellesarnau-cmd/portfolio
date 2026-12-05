@@ -59,55 +59,51 @@ export const CASES: CaseStudy[] = [
     index: '01',
     name: 'Hilo',
     role: 'Cofounder & CTO',
-    tagline: 'AI voice companion for older people · iPhone, iPad and web for care organisations',
+    tagline: 'The family app for looking after grandparents · iPhone',
     status: { text: 'Cofounder & CTO · Live on the App Store', tone: 'ok' },
     tag: 'Cofounder & CTO · Product Designer',
     image: {
       src: '/design/hilo-01.webp',
       w: 2400,
       h: 1552,
-      alt: 'Hilo: the app icon, the Bots, the iPhone app with her books, health and documents, and the web for care staff',
+      alt: 'Hilo: the app icon, the Bots and the family app with health, documents and the family book',
       size: 'large',
     },
-    blurb:
-      'A voice app for older people who live alone. Every day Hilo calls them for a chat, reminds them about their pills and turns their stories into books for the family. The family also gets their health, encrypted documents and voice calls in one app, and care organisations get a web app that shows who to call today.',
+    blurb: 'One app the whole family shares to look after their grandparents: pills grouped by time of day with reminders, appointments, weight, notes for the doctor and medical documents encrypted end to end. Around it, a family book: everyone adds photos and writes pages, Hilo writes a page from what you say, and at 30 photos and pages the book is printed as a hardcover album. The grandparents join the same app with a code.',
     why:
       'Many older people live alone, and their families call to ask the same things: how are you, did you take your pills. Kiblo, TRACE and SMASH were built first and looked for users later. Hilo started the other way round: the customer first, then the code.',
-    what:
-      'A daily voice talk with one big button, pill reminders inside the talk, and a book of their life written only with their words. The family gets one sentence about each talk and approves every story. For organisations: a daily list of who to call and why, a page per person and monthly reports with a validated loneliness scale (UCLA-3).',
-    built:
-      'I design and build it; Filippo leads the business and Juna joins on design. Designed in Figma, built with Expo, React Native and TypeScript, plus a web app for families and one for care staff. Supabase in Frankfurt with row level security. A Deno Edge Function runs the talk: Claude Haiku 5.5 for the conversation, Azure for the voice, Claude Sonnet 5.5 writes the story in the background.',
+    what: 'Today at a glance, health and documents for the family; a code and one-tap pill reminders for the grandparents; a family book written together and printed at 30.',
+    built: 'I design and build it; Filippo leads the business and Juna joins on design. Designed in Figma, built with Expo, React Native and TypeScript. Supabase in Frankfurt with row level security. Edge Functions: Claude Sonnet writes a page from dictation, Talk to Hilo answers by voice (Claude and Azure), and Stripe takes the printed album (Apple Pay and cards); the album is laid out by hand and printed by Prodigi.',
     decisions: [
       {
-        title: 'Staff see signals, never the conversation',
+        title: 'One app, not two',
         detail:
-          'Only she can read her talks. The family gets one sentence, staff get signals (no talk in 2 days, pills not confirmed, she says she feels bad). Talks are deleted after 90 days, staff sign in with two-factor and every page they open is logged.',
+          'Grandparents and relatives didn’t understand an app with two sides or which button to press first. Version 1.2 is one family app: the grandparents join it with a six-digit code and see the same screens with bigger text.',
+      },
+      {
+        title: 'Documents only the family can open',
+        detail:
+          'Medical papers are encrypted end to end with a family key that lives on the family’s phones. Ask Hilo searches them on the phone, so the server never reads them.',
+      },
+      {
+        title: 'A physical book, outside in-app purchase',
+        detail:
+          'Apple’s in-app purchase is for digital goods, so the printed album is paid with Stripe’s payment sheet (Apple Pay, card, iDEAL). A webhook marks the order paid; the cost per book was checked against Prodigi before setting the price.',
+      },
+      {
+        title: 'Pills as alarms, not a list',
+        detail:
+          'Most people take five or six pills together after a meal. Pills are grouped by time of day: one reminder per group and one tap marks them all as taken.',
       },
       {
         title: 'The book does not invent',
         detail:
-          'A test story added a sunny day nobody mentioned. The writer now uses only their words, and the app marks any word they did not say, so the family checks it before approving.',
-      },
-      {
-        title: 'The AI never guesses feelings',
-        detail:
-          'How she feels is three buttons she presses herself, and whether a pill was taken is Sí / No and plain code. Health data is never a guess from a model.',
-      },
-      {
-        title: 'Their voice stays on the phone',
-        detail:
-          'Speech recognition runs on the device. Only the text of the talk is saved, never the audio.',
-      },
-      {
-        title: 'Cost per user from day one',
-        detail:
-          'Tokens and voice characters are counted per person and day, and a daily limit per plan is checked on the server before a new talk starts.',
+          'Hilo writes a page only from what you said, and you read it before saving. Health data is never a guess from a model.',
       },
     ],
-    stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Claude API', 'LiveKit', 'Azure Speech'],
+    stack: ['Expo', 'React Native', 'TypeScript', 'Supabase', 'Claude API', 'Stripe'],
     seed: 507,
     data: [
-      'Monthly report for care organisations: people who talk 4+ days a week, pills confirmed, alerts solved the same day, and loneliness on the UCLA-3 scale.',
       'Research: in Cádiz (2020), 32% of calls to the alarm-button service were people who wanted to talk, not emergencies; 60% of users lived alone.',
     ],
     link: 'https://apps.apple.com/app/id6822277860',
