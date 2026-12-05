@@ -15,7 +15,7 @@ import { RecordFlow, type FlowPicture } from './record-flow'
 type Flow = { wide: FlowPicture[]; square: FlowPicture[] }
 
 const HILO = '/design/hilo/'
-// StackD's frames: the launch post, a board of component covers and the live store (built 27 nov 2026)
+// StackD's frames, from the live store (5 dec 2026): the hero with its 3D card row, the bento grid, a component page
 const STACKD = '/design/stackd/'
 export const FLOWS: Record<string, Flow> = {
   hilo: {
@@ -34,12 +34,12 @@ export const FLOWS: Record<string, Flow> = {
     wide: [
       { src: `${STACKD}wide-1-overview.webp`, title: 'Overview' },
       { src: `${STACKD}wide-2-components.webp`, title: 'The components' },
-      { src: `${STACKD}wide-3-store.webp`, title: 'The store' },
+      { src: `${STACKD}wide-3-store.webp`, title: 'A component' },
     ],
     square: [
       { src: `${STACKD}square-1-overview.webp`, title: 'Overview' },
       { src: `${STACKD}square-2-components.webp`, title: 'The components' },
-      { src: `${STACKD}square-3-store.webp`, title: 'The store' },
+      { src: `${STACKD}square-3-store.webp`, title: 'A component' },
     ],
   },
 }
