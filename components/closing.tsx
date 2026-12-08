@@ -22,7 +22,7 @@ const PATHS = [
   },
   {
     who: 'Investors',
-    what: 'Hilo: an AI voice companion for older people who live alone. Cofounder & CTO.',
+    what: 'Hilo: the family app for looking after grandparents. Cofounder & CTO.',
     links: [
       { label: 'Hilo', href: '#hilo' },
       { label: 'hilo-web.vercel.app', href: 'https://hilo-web.vercel.app' },

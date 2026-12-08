@@ -10,6 +10,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import type React from 'react'
 
 import { CASES, PROJECT_COLORS } from './copy'
 import { ProjectCard } from './minimal'
@@ -96,7 +97,7 @@ export function ProjectIndex() {
                   <span className="pindex-main">
                     <span
                       className="pindex-name"
-                      style={color ? { background: color.band, color: color.text } : undefined}>
+                      style={color ? ({ '--dot': color.band } as React.CSSProperties) : undefined}>
                       {c.name.toUpperCase()}
                     </span>
                     <i>{e.nomenclature}</i>

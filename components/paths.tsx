@@ -9,7 +9,7 @@ const CV = '/Arnau-Lopez-Selles-CV.pdf'
 
 const PROFILE_COLUMNS = [
   "I'm Arnau, 22, a product designer who also writes the code. I design the interface in Figma and ship it myself: iPhone apps with Expo and React Native, web apps with Next.js, and AI inside with the Claude API.",
-  "Now I'm the cofounder and CTO of Hilo, an AI voice companion for older people who live alone, with Filippo, and Juna joining on design. Hilo is live on the App Store. I also run StackD, a store of interface components with React code and Figma files.",
+  "Now I'm the cofounder and CTO of Hilo, the family app for looking after grandparents: health, documents and a family book. Hilo is live on the App Store. I also run StackD, a store of interface components with React code and Figma files.",
   'Before that I cofounded and built Aithority, an EU AI Act compliance SaaS (May to Oct 2026), and launched Kiblo, live on the App Store in the US and Canada. About two years at Deutsche Post / DHL in Germany. Based in the Netherlands, EU citizen, open to product design roles and freelance projects.',
 ]
 

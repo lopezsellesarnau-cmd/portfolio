@@ -1,16 +1,16 @@
 'use client'
 
 /**
- * The pictures at the top of a project's card (27 nov 2026). Hilo and StackD: three frames in a Record flow, wide
- * frames in a horizontal row on a desktop, the square versions on a phone. The other projects: their mockups, one
+ * The pictures at the top of a project's card (27 nov 2026). Hilo and StackD: three plain pictures (the Record flow
+ * was dropped on 8 dec 2026). The other projects: their mockups, one
  * under another, full width (bigger than the old two-column grid). Plan in the vault: Portfolio/08-rediseno-indice-plan.
  */
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
 
 import type { Plate } from './design'
-import { RecordFlow, type FlowPicture } from './record-flow'
+
+type FlowPicture = { src: string; title: string }
 
 type Flow = { wide: FlowPicture[]; square: FlowPicture[] }
 
@@ -44,40 +44,27 @@ export const FLOWS: Record<string, Flow> = {
   },
 }
 
-const ASPECT = 1.55
-
-/** The Record flow at the width of the card: wide cards on a desktop, square ones on a phone */
-function FlowShowcase({ flow, name }: { flow: Flow; name: string }) {
-  const box = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(0)
-  useEffect(() => {
-    const el = box.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setW(el.clientWidth))
-    ro.observe(el)
-    setW(el.clientWidth)
-    return () => ro.disconnect()
-  }, [])
-  const phone = w > 0 && w < 640
-  const images = phone ? flow.square : flow.wide
-  const height = phone ? Math.round(w * 0.92) : Math.round(Math.min(640, w * 0.54))
+/**
+ * Hilo and StackD: plain pictures, editorial (8 dec 2026; before, a 3D Record flow). The first one full width, the
+ * other two side by side; on a phone the square versions, one under another. A small mono caption under each.
+ */
+function Gallery({ flow, name }: { flow: Flow; name: string }) {
   return (
-    <div ref={box} className="mt-8 w-full" aria-label={`${name}: design`}>
-      {w ? (
-        <RecordFlow
-          key={phone ? 'square' : 'wide'}
-          images={images}
-          width={w}
-          height={height}
-          aspect={phone ? 1 : ASPECT}
-          share={phone ? 0.7 : 0.62}
-          start={0}
-          float={20}
-          sink={35}
-        />
-      ) : (
-        <div style={{ height: 420 }} />
-      )}
+    <div className="pgallery" aria-label={`${name}: design`}>
+      {flow.wide.map((p, i) => (
+        <figure key={p.src} className={i === 0 ? 'pgallery-lead' : ''}>
+          <picture>
+            <source media="(max-width: 639px)" srcSet={flow.square[i]?.src ?? p.src} />
+            <img src={p.src} alt={`${name}: ${p.title}`} loading={i === 0 ? 'eager' : 'lazy'} />
+          </picture>
+          <figcaption>
+            <span>
+              {String(i + 1).padStart(2, '0')} {p.title.toUpperCase()}
+            </span>
+            <span>{name.toUpperCase()}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   )
 }
@@ -103,7 +90,7 @@ function PlatesShowcase({ plates, name, onZoom }: { plates: Plate[]; name: strin
 
 export function Showcase({ slug, name, plates, onZoom }: { slug: string; name: string; plates: Plate[]; onZoom: (p: Plate) => void }) {
   const flow = FLOWS[slug]
-  if (flow) return <FlowShowcase flow={flow} name={name} />
+  if (flow) return <Gallery flow={flow} name={name} />
   if (!plates.length) return null
   return <PlatesShowcase plates={plates} name={name} onZoom={onZoom} />
 }

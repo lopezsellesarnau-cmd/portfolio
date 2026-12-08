@@ -16,7 +16,7 @@ export const PROFILE = {
   name: 'Arnau Lopez',
   role: 'Product Designer',
   eyebrow: '[ 22 · Amsterdam, Netherlands · EU citizen, open to relocation ]',
-  hero: 'Building Hilo, an AI voice companion for older people who live alone, live on the App Store, with a web app for care organisations. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
+  hero: 'Building Hilo, the family app for looking after grandparents: health, documents and a family book, live on the App Store. Built Casa with a remote team in a 6-day hackathon: agents that check a rental listing before you pay the deposit. Cofounded and developed Aithority, an EU AI Act compliance SaaS (May to Oct 2026). Founder of Kiblo, live on the App Store in the US and Canada.',
   sub: 'TypeScript · React · React Native · Next.js · Supabase · Python · SQL · Claude API · Figma. I decide what to build, design the interface and write the code, and I use AI in loops: conditions first, then rebuild what failed. ~2 years at Deutsche Post / DHL in Germany; based in the Netherlands, EU citizen, open to product design roles and freelance projects across the EU.',
 }
 
@@ -73,7 +73,7 @@ export const CASES: CaseStudy[] = [
     why:
       'Many older people live alone, and their families call to ask the same things: how are you, did you take your pills. Kiblo, TRACE and SMASH were built first and looked for users later. Hilo started the other way round: the customer first, then the code.',
     what: 'Today at a glance, health and documents for the family; a code and one-tap pill reminders for the grandparents; a family book written together and printed at 30.',
-    built: 'I design and build it; Filippo leads the business and Juna joins on design. Designed in Figma, built with Expo, React Native and TypeScript. Supabase in Frankfurt with row level security. Edge Functions: Claude Sonnet writes a page from dictation, Talk to Hilo answers by voice (Claude and Azure), and Stripe takes the printed album (Apple Pay and cards); the album is laid out by hand and printed by Prodigi.',
+    built: 'I design and build it. Designed in Figma, built with Expo, React Native and TypeScript. Supabase in Frankfurt with row level security. Edge Functions: Claude Sonnet writes a page from dictation, Talk to Hilo answers by voice (Claude and Azure), and Stripe takes the printed album (Apple Pay and cards); the album is laid out by hand and printed by Prodigi.',
     decisions: [
       {
         title: 'One app, not two',
@@ -626,10 +626,10 @@ export const MILESTONES: Milestone[] = [
   { date: '2024–2026', title: '~2 years at Deutsche Post / DHL, Paderborn', detail: 'Full-time logistics operations in the DACH region. Alongside it, my own Shopify store for the Netherlands and Germany.' },
   { date: 'May 2026', title: 'Cofounded and developed Aithority', detail: 'EU AI Act compliance SaaS, accepted into Lanzadera. Tested with accelerator companies such as LaiaDesk. Until Oct 2026.' },
   { date: 'Sep 2026', title: 'Kiblo live on the App Store (US & Canada)', detail: 'Approved and released after one revision.' },
-  { date: 'Oct 2026', title: 'Started Hilo', detail: 'AI voice companion for older people. An iPhone and iPad app, and a web app for care organisations.' },
+  { date: 'Oct 2026', title: 'Started Hilo', detail: 'The family app for looking after grandparents. iPhone and iPad.' },
   { date: 'Oct 2026', title: 'Open Agent Hackathon 2026', detail: 'Built Casa in 6 days with a remote team of three: agents that check a rental listing before you pay.' },
   { date: 'Nov 2026', title: 'StackD, a UI component store', detail: 'Components with React code and Figma files, free and paid, at stackd.codes.' },
-  { date: 'Nov 2026', title: 'Hilo in App Store review', detail: 'Cofounder & CTO, with Filippo. iPhone app for families and their parents, and a web app for care staff.' },
+  { date: 'Nov 2026', title: 'Hilo in App Store review', detail: 'Cofounder & CTO. iPhone app for families and their grandparents.' },
   { date: 'Dec 2026', title: 'Hilo live on the App Store', detail: 'iPhone and iPad, in English, Spanish and Dutch.' },
 ]
 /**

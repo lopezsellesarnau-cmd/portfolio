@@ -210,7 +210,7 @@ export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onC
 
         <header className="pcard-head">
           <div>
-            <h2 className="pindex-name pcard-name" style={color ? { background: color.band, color: color.text } : undefined}>
+            <h2 className="pindex-name pcard-name" style={color ? ({ '--dot': color.band } as React.CSSProperties) : undefined}>
               {caso.name.toUpperCase()}
             </h2>
             <p className="pcard-tagline">{caso.tagline}</p>
