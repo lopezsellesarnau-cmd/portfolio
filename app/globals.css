@@ -1266,38 +1266,603 @@
   letter-spacing: 0.06em;
 }
 
-/* The pictures: plain, square corners, the first one full width, then two side by side */
-.pgallery {
+/* ── The index as a programme of cards (8 dec 2026) ──────────────────── */
+
+.wgrid-title {
+  margin: clamp(2rem, 6vh, 3.5rem) 0 clamp(1.5rem, 4vh, 2.5rem);
+  padding: 0 0.5rem;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.wgrid {
+  padding: 0 0.5rem;
   display: grid;
-  gap: 2.5rem 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 20px);
 }
-@media (min-width: 640px) {
-  .pgallery {
-    grid-template-columns: 1fr 1fr;
-  }
-  .pgallery-lead {
-    grid-column: 1 / -1;
-  }
+.wgrid-card,
+.wgrid-pic,
+.wgrid-empty {
+  aspect-ratio: 4 / 5;
+  min-width: 0;
 }
-.pgallery figure {
+.wgrid-card {
+  position: relative;
+  display: block;
+  padding: clamp(12px, 1.4vw, 18px);
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  transition: background 0.25s, color 0.25s;
+}
+.wgrid-card h3 {
   margin: 0;
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
-.pgallery img {
+.wgrid-card p {
+  margin: 0.9rem 0 0;
+  max-width: 24ch;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.wgrid-meta {
+  position: absolute;
+  left: clamp(12px, 1.4vw, 18px);
+  bottom: clamp(12px, 1.4vw, 18px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.5);
+}
+.wgrid-num {
+  position: absolute;
+  right: clamp(10px, 1.2vw, 16px);
+  bottom: clamp(2px, 0.4vw, 8px);
+  font-size: clamp(64px, 8.4vw, 120px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.wgrid-card.is-minor {
+  color: rgba(17, 17, 17, 0.55);
+  border-color: rgba(17, 17, 17, 0.35);
+}
+.wgrid-card:hover,
+.wgrid-card:focus-visible {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+.wgrid-card:hover .wgrid-meta {
+  color: rgba(255, 255, 255, 0.6);
+}
+.wgrid-pic {
+  display: block;
+  overflow: hidden;
+  background: #111;
+}
+.wgrid-pic img {
   display: block;
   width: 100%;
-  height: auto;
-  background: #f5f5f3;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.25);
+  transition: filter 0.4s, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
-.pgallery figcaption {
+.wgrid-pic:hover img {
+  filter: none;
+  transform: scale(1.03);
+}
+.wgrid-legend {
+  margin: 1.75rem 0 clamp(2rem, 5vh, 3rem);
+  padding: 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.75rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.5);
+}
+@media (max-width: 760px) {
+  .wgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wgrid-empty,
+  .wgrid-pic.is-wide-only {
+    display: none;
+  }
+  .wgrid-card,
+  .wgrid-pic {
+    order: var(--m);
+  }
+  .wgrid-card p {
+    font-size: 11.5px;
+  }
+}
+
+/* ── A project's page: sheets on a grey table (8 dec 2026) ───────────── */
+
+.psheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: #e4e4e2;
+  outline: none;
+  color: #111;
+  animation: pcard-in 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.psheet-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+  background: linear-gradient(#e4e4e2 65%, rgba(228, 228, 226, 0));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+.psheet-bar p {
+  margin: 0;
+}
+.psheet-stack {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.ps-sheet {
+  position: relative;
+  background: #fff;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+.ps-sheet h4 {
+  margin: 0 0 0.35rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Cover (Accent) */
+.ps-cover {
+  --pw: clamp(150px, 18vw, 240px);
+  min-height: min(78vh, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ps-blur {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: calc(min(100vw - 4rem, 72rem) * 1.75 / var(--len));
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  color: #0c0c0c;
+  filter: blur(clamp(7px, 1.3vw, 16px));
+  user-select: none;
+}
+.ps-cover-notes {
+  width: 100%;
+  margin-top: clamp(-2rem, -2vw, -0.5rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  position: relative;
+  z-index: 1;
+}
+.ps-cover-notes p {
+  margin: 0;
+  max-width: 34ch;
+}
+.ps-cover-notes p:last-child {
+  text-align: right;
+}
+.ps-files {
+  width: 100%;
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(17, 17, 17, 0.55);
+  position: relative;
+  z-index: 1;
+}
+.ps-files span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ps-cover-pic {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--pw) * -0.62 - 3rem);
+  width: var(--pw);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.5);
+  background: #eee;
+}
+.ps-cover-title {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  padding-top: 1.25rem;
+  max-width: 24ch;
+  text-align: center;
+  font-size: clamp(24px, 3.4vw, 46px);
+  font-weight: 700;
+  font-stretch: condensed;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.ps-dot {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin: 0 0.25em 0.12em 0;
+  vertical-align: middle;
+}
+.ps-cover-nav {
+  width: 100%;
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 0.6rem;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: rgba(20, 19, 16, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  font-stretch: condensed;
+  text-transform: uppercase;
 }
-.pgallery figcaption span:first-child {
-  color: #141310;
+.ps-cover-nav > span {
+  display: flex;
+  gap: 1.1rem;
+}
+.ps-cover-nav a:hover {
+  opacity: 0.55;
+}
+
+/* Overview and engineering (template.systems): three columns, then the pictures */
+.ps-head {
+  display: grid;
+  gap: 1.5rem;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+@media (min-width: 900px) {
+  .ps-head {
+    grid-template-columns: 1.1fr 1.5fr 0.8fr;
+    gap: 3rem;
+  }
+  .ps-head > div:last-child {
+    justify-self: end;
+    min-width: 12rem;
+  }
+}
+.ps-head p {
+  margin: 0;
+  max-width: 62ch;
+}
+.ps-head ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ps-big {
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.ps-pair {
+  margin-top: clamp(2.5rem, 8vh, 6rem);
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 760px) {
+  .ps-pair {
+    grid-template-columns: 1fr 1.7fr;
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .ps-pair.is-flip {
+    grid-template-columns: 1.7fr 1fr;
+    margin-top: 0;
+    align-items: end;
+  }
+  .ps-pair.is-one {
+    grid-template-columns: 1fr 1.7fr;
+  }
+  .ps-pair.is-one .is-big {
+    grid-column: 2;
+  }
+  .ps-pair .is-small {
+    margin-top: clamp(3rem, 10vw, 9rem);
+  }
+  .ps-pair.is-flip .is-small {
+    margin: 0 0 clamp(2rem, 6vw, 5rem);
+  }
+}
+.ps-more {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+.ps-pic {
+  margin: 0;
+}
+.ps-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f2f2f0;
+}
+.ps-pic figcaption {
+  margin-top: 0.45rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(17, 17, 17, 0.5);
+}
+
+/* Decisions (Julia Ossibo's mood sheet): a picture full bleed, small mono words over it */
+.ps-mood {
+  min-height: min(84vh, 780px);
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  background: #161615;
+  color: #f4f4f2;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.ps-mood-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) blur(2px) brightness(0.22);
+  transform: scale(1.06);
+}
+.ps-mood > p,
+.ps-mood-words {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+.ps-mood-why {
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ps-mood-handle {
+  position: absolute !important;
+  top: clamp(1.25rem, 2.6vw, 2.25rem);
+  left: 52%;
+  font-size: 12px;
+  color: rgba(244, 244, 242, 0.7);
+}
+.ps-mood-left,
+.ps-mood-right {
+  position: absolute !important;
+  top: 46%;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+}
+.ps-mood-left {
+  left: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+.ps-mood-right {
+  left: 52%;
+  max-width: 40ch;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ps-mood-words {
+  list-style: none;
+  padding: 0;
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+.ps-mood-words li {
+  position: absolute;
+  font-size: 10px;
+  white-space: nowrap;
+  color: rgba(244, 244, 242, 0.62);
+}
+.ps-mood-words li.is-decision {
+  color: #fff;
+  font-size: 11px;
+}
+.ps-mood-foot,
+.ps-mood-num,
+.ps-mood-sel {
+  position: absolute !important;
+  bottom: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-size: 10px;
+}
+.ps-mood-foot {
+  left: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+.ps-mood-num {
+  right: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+.ps-mood-sel {
+  left: 52%;
+  font-size: 13px;
+  line-height: 1.2;
+}
+/* Phone: the same sheet, but as a column, so nothing lands on anything */
+@media (max-width: 760px) {
+  .ps-mood {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .ps-mood-handle,
+  .ps-mood-left,
+  .ps-mood-right,
+  .ps-mood-words,
+  .ps-mood-foot,
+  .ps-mood-num,
+  .ps-mood-sel {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+  }
+  .ps-mood-words {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ps-mood-words li {
+    position: static;
+    white-space: normal;
+  }
+}
+
+/* Engineering: the decisions in numbered columns */
+.ps-decisions {
+  list-style: none;
+  margin: clamp(2.5rem, 7vh, 4.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+@media (min-width: 760px) {
+  .ps-decisions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ps-decisions li {
+  padding-top: 0.75rem;
+  border-top: 1px solid #111;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.ps-decisions span {
+  display: block;
+  font-size: 11px;
+  color: rgba(17, 17, 17, 0.5);
+}
+.ps-decisions b {
+  display: block;
+  margin: 0.2rem 0 0.4rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ps-decisions p {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.72);
+}
+.ps-data {
+  margin-top: 2.5rem;
+  max-width: 70ch;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.ps-data p {
+  margin: 0;
+}
+
+/* Links: the black slab */
+.ps-links {
+  min-height: min(70vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+}
+.ps-links h3 {
+  margin: 0;
+  align-self: flex-end;
+  font-size: clamp(56px, 9vw, 128px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+}
+.ps-links h3 span {
+  font-size: 0.22em;
+  letter-spacing: 0;
+  vertical-align: top;
+  margin-right: 0.3em;
+}
+.ps-links ul {
+  list-style: none;
+  margin: clamp(2rem, 6vh, 4rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -0.01em;
+}
+.ps-links ul a:hover {
+  opacity: 0.6;
+}
+.ps-links-foot {
+  margin-top: auto;
+  padding-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+.ps-links-foot p {
+  margin: 0;
+}
+.ps-links-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.ps-links-nav button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.ps-links-nav button:hover {
+  opacity: 0.6;
+}
+@media (max-width: 640px) {
+  .ps-cover {
+    min-height: 0;
+  }
+  .ps-cover-notes {
+    visibility: hidden;
+  }
+  .ps-cover-nav > span,
+  .ps-files span:nth-child(n + 4) {
+    display: none;
+  }
+  .ps-links-foot {
+    flex-direction: column;
+  }
 }

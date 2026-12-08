@@ -642,3 +642,17 @@ export const PROJECT_COLORS: Record<string, { band: string; text: string }> = {
   aithority: { band: '#F3C741', text: '#141310' },
   kiblo: { band: '#6DC6CF', text: '#141310' },
 }
+
+/**
+ * Scope of work, on a project's overview sheet (8 dec 2026). Only what the case study above backs up.
+ */
+export const SCOPE: Record<string, string[]> = {
+  hilo: ['Product strategy', 'User research', 'Information architecture', 'UI design in Figma', 'Design system', 'Motion', 'iPhone app', 'Print layout'],
+  stackd: ['Component design', 'Motion', 'Figma files and plugins', 'Store and checkout', 'Registry and MCP server', 'Brand'],
+  casa: ['Agents', 'Data sources', 'Backend and API', 'Team of three'],
+  aithority: ['Product', 'UI design', 'Onboarding', 'Classification engine', 'Backend and integrations'],
+  kiblo: ['Product design', 'UI design', 'Rule engine', 'Subscriptions', 'App Store release'],
+  'f1-strategy-agent': ['Machine learning', 'Evaluation', 'Track visualisation', 'Data pipeline', 'Short-form video'],
+  dross: ['Product', 'Mac app', 'CLI', 'Static analysis', 'Notarisation'],
+  'ukraine-war-tracker': ['Data pipeline', 'Report design', 'Deploy'],
+}
