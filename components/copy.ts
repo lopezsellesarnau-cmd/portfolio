@@ -125,31 +125,36 @@ export const CASES: CaseStudy[] = [
       size: 'large',
     },
     blurb:
-      'A store of animated interface components that keeps growing. Each one comes as React code and as a Figma file. Some are free and the rest are paid, and developers can also get them straight from their AI agent.',
+      'A store of animated interface components in React and Tailwind. The newest ones are made for online shops: a lookbook with pages you turn, a product page, an order tracker and a full shop dashboard. Most of the code is free, and the Figma files come with StackD Pro.',
     why:
       'Designers and developers keep rebuilding the same small pieces of interface, and most free components look the same. I wanted a few with more care in the motion, ready in both Figma and code.',
     what:
-      'Components like a card swap, a before / after slider with a jelly line, a split-flap display and a prompt bar with a small bot. Designers download the Figma file or use the StackD Kit plugin. Developers install with the shadcn CLI, or ask Claude or Codex to add one through the MCP server.',
+      'Lookbook, Swatch fan, Size guide, Product page, Order tracker and Atelier, a shop dashboard laid out like a fashion magazine.',
     built:
-      'Solo. Components in React, TypeScript and Tailwind with no other dependencies. The store is Next.js on Vercel, payments and license keys through Gumroad. The Figma files are built by plugins I wrote, so each component comes with its variants and states.',
+      'Solo. The components are React, TypeScript and Tailwind with no other libraries. The store is Next.js on Vercel, with Polar for payments and Supabase for downloads. I wrote the plugins that build the Figma files, with their variants and states.',
     decisions: [
       {
         title: 'Agents are customers too',
         detail:
-          'A shadcn registry and an MCP server serve the same components, so a developer can say "add the before / after slider" to their agent and get the code, the files and the install command.',
+          'A shadcn registry and an MCP server serve the same components as the store. With a Pro key, a developer can ask Claude or Codex for the lookbook and get the code without leaving the editor.',
       },
       {
-        title: 'The license key is the only account',
+        title: 'One plan, one key',
         detail:
-          'Paid components are checked against the buyer\'s Gumroad license key. No sign-up and no user database.',
+          'StackD Pro is one yearly plan, paid through Polar. Its key opens the Pro components, the Figma files and the code through the MCP server. Free code only asks for an email, so nobody has to create an account.',
       },
       {
-        title: 'Motion outside React',
+        title: 'A page that turns like paper',
         detail:
-          'Springs run in one animation loop that sleeps when nothing moves, so the components stay smooth and cost nothing when still. All of them respect reduced motion.',
+          'In the lookbook the fold follows your finger and the page stays tied to the spine, so it never stretches. My first version jumped when the page landed, because the shadows disappeared at once. Now they fade out before it lands.',
+      },
+      {
+        title: 'Only what is on screen moves',
+        detail:
+          'Parts of the store dropped to about 35 frames per second when I tested with a slowed-down processor. Now previews stop when they leave the screen, and the same test on my local build runs at 60.',
       },
     ],
-    stack: ['React', 'TypeScript', 'Tailwind', 'Next.js', 'MCP', 'Figma Plugin API', 'Gumroad'],
+    stack: ['React', 'TypeScript', 'Tailwind', 'Next.js', 'MCP', 'Figma Plugin API', 'Polar', 'Supabase'],
     seed: 418,
     link: 'https://www.stackd.codes',
     linkLabel: 'Open store',
