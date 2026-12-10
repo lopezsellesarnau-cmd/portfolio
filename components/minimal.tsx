@@ -29,8 +29,14 @@ export function Menu() {
   const [active, setActive] = useState<string>('')
   // Transparent over the cover, so its blur is never cut by a white band; paper once you scroll
   const [scrolled, setScrolled] = useState(false)
+  // The work section is a grey table: the bar takes its colour while it's over it
+  const [onGrey, setOnGrey] = useState(false)
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.6)
+    const on = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.6)
+      const work = document.getElementById('work')?.getBoundingClientRect()
+      setOnGrey(!!work && work.top <= 40 && work.bottom > 40)
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -50,7 +56,7 @@ export function Menu() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'bg-paper/85 backdrop-blur-[2px]' : 'bg-transparent'}`}>
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${onGrey ? 'bg-[#e4e4e2]/95' : scrolled ? 'bg-paper/85 backdrop-blur-[2px]' : 'bg-transparent'}`}>
       <div className="frame grid grid-cols-3 py-5 text-[12px] leading-[1.45] md:grid-cols-6">
         <a href="#top" className="flex items-center gap-2 pl-2 text-ink">
           <Image src="/logo.png" alt="" width={16} height={16} className="h-4 w-4" />

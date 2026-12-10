@@ -1,5 +1,5 @@
 /**
- * The pictures of every project, in one place (8 dec 2026): the album prints on the index and the sheets of a
+ * The pictures of every project, in one place (8 dec 2026): the strips on the index and the sheets of a
  * project's page read from here. Hilo and StackD have their own wide frames; the rest use their Figma mockups.
  */
 
@@ -32,16 +32,19 @@ export function picturesOf(slug: string): Pic[] {
   return PLATES.filter((p) => p.project === name).map((p) => ({ src: p.src, w: p.w, h: p.h, title: p.caption }))
 }
 
-/** The print on the album: a portrait crop of one picture, and where to centre it */
-const COVERS: Record<string, { src: string; pos: string }> = {
-  hilo: { src: `${HILO}square-2-family-app.webp`, pos: '50% 50%' },
-  stackd: { src: `${STACKD}square-2-components.webp`, pos: '50% 50%' },
-  aithority: { src: '/design/mockups/06-aithority.webp', pos: '50% 35%' },
-  kiblo: { src: '/design/mockups/04-kiblo.webp', pos: '22% 30%' },
-  casa: { src: '/design/mockups/11-casa.webp', pos: '55% 50%' },
-  'f1-strategy-agent': { src: '/design/mockups/10-f1-strategy-agent.webp', pos: '50% 40%' },
-  dross: { src: '/design/mockups/08-dross.webp', pos: '35% 40%' },
-  'ukraine-war-tracker': { src: '/design/mockups/12-ukraine.webp', pos: '50% 40%' },
+/** The picture of each main project (Unsplash, 10 dec 2026), on its strip in the index and on its page's hero */
+export const PHOTOS: Record<string, string> = {
+  hilo: '/work/hilo.webp', // Annie Spratt
+  stackd: '/work/stackd.webp', // Spencer Liao
+  aithority: '/work/aithority.webp', // Dan Meyers
+  kiblo: '/work/kiblo.webp', // An Shved
+  casa: '/work/casa.webp', // Alan Scales
 }
 
-export const coverOf = (slug: string) => COVERS[slug] ?? { src: picturesOf(slug)[0]?.src ?? '', pos: '50% 50%' }
+/** The logo on the black tile. `invert` turns a black logo white; a project without a logo shows its initial */
+export const MARKS: Record<string, { src: string; invert?: boolean }> = {
+  hilo: { src: '/work/mark-hilo.webp', invert: true },
+  stackd: { src: '/work/mark-stackd.webp' },
+  aithority: { src: '/aithority-mark.png', invert: true },
+  kiblo: { src: '/kiblo-mark.png', invert: true },
+}

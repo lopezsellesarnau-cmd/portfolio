@@ -2,20 +2,19 @@
 
 /**
  * A project's page (8 dec 2026): sheets on a grey table, like a printed portfolio. References from Arnau:
- *   Cover     — "Accent": the name huge and blurred, one small picture in the middle, file labels, a bold caption.
- *   Overview  — template.systems: PROJECT / ROLE, OVERVIEW, SCOPE OF WORK in three columns, then a small and a big picture.
+ *   Hero      — the project's strip from the index, opened up: its picture, the name, one sentence, four facts.
+ *   Overview  — template.systems: OVERVIEW, WHAT IT IS, SCOPE OF WORK in three columns, then a small and a big picture.
  *   Decisions — Julia Ossibo's mood sheet: one picture full bleed, the decisions scattered over it in small mono.
  *   Links     — template.systems' black "03. LINKS" slab, with previous / next.
  * Copy stays in copy.ts; pictures come from media.ts.
  */
 
 import { useEffect, useRef } from 'react'
-import type React from 'react'
 
-import { PROJECT_COLORS, SCOPE, type CaseStudy } from './copy'
-import { coverOf, picturesOf, type Pic } from './media'
+import { SCOPE, type CaseStudy } from './copy'
+import { PHOTOS, picturesOf, type Pic } from './media'
 
-export type CardNav = { pos: number; total: number; year?: string; prev?: { slug: string; name: string }; next?: { slug: string; name: string } }
+export type CardNav = { pos: number; total: number; prev?: { slug: string; name: string }; next?: { slug: string; name: string } }
 
 const CV = '/Arnau-Lopez-Selles-CV.pdf'
 const n2 = (i: number) => String(i).padStart(2, '0')
@@ -71,17 +70,11 @@ export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onC
   }, [onClose, onGo, nav])
 
   const pics = picturesOf(caso.slug)
-  const cover = coverOf(caso.slug)
-  const color = PROJECT_COLORS[caso.slug]
+  const photo = PHOTOS[caso.slug]
   const scope = SCOPE[caso.slug] ?? caso.stack
-  const file = `${caso.name.toUpperCase().replace(/\s+/g, '_')}.JPG`
   const num = nav ? n2(nav.pos) : caso.index
-  const year = nav?.year ?? '2026'
+  const year = '2026'
   const mood = pics[pics.length - 1]
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    ref.current?.querySelector(`#ps-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
 
   return (
     <div
@@ -104,68 +97,47 @@ export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onC
       </div>
 
       <div className="psheet-stack frame">
-        {/* 01 · Cover: the name huge and out of focus, one picture sharp in front of it */}
-        <section className="ps-sheet ps-cover" aria-label={`${caso.name}: cover`}>
-          <p className="ps-blur" aria-hidden style={{ '--len': caso.name.length + 1 } as React.CSSProperties}>
-            {caso.name}.
-          </p>
-          <div className="ps-cover-notes">
-            <p>
-              {caso.role}.
-              <br />
-              {year}.
-            </p>
-            <p>
-              {caso.status.text}.
-              <br />
-              {caso.stack.slice(0, 3).join(', ')}.
-            </p>
+        {/* 01 · Hero: the picture, the name, what it is in one sentence, and the facts */}
+        <section className="ps-sheet ps-hero" aria-label={`${caso.name}: summary`}>
+          {photo && <img className="ps-hero-photo" src={photo} alt="" />}
+          <div className="ps-hero-head">
+            <h2>{caso.name}</h2>
+            <p>{caso.tagline}</p>
           </div>
-          <div className="ps-files" aria-hidden>
-            {Array.from({ length: 6 }, (_, i) => (
-              <span key={i}>{file}</span>
-            ))}
-          </div>
-          <img className="ps-cover-pic" src={cover.src} alt="" style={{ objectPosition: cover.pos }} />
-          <h2 className="ps-cover-title">
-            {color && <span className="ps-dot" style={{ background: color.band }} aria-hidden />}
-            {caso.tagline}
-          </h2>
-          <nav className="ps-cover-nav">
-            <a href="#ps-overview" onClick={go('overview')}>
-              {caso.name.toUpperCase()}
-            </a>
-            <span>
-              <a href="#ps-overview" onClick={go('overview')}>
-                OVERVIEW
-              </a>
-              <a href="#ps-decisions" onClick={go('decisions')}>
-                DECISIONS
-              </a>
-              <a href="#ps-engineering" onClick={go('engineering')}>
-                ENGINEERING
-              </a>
-            </span>
-            {caso.link ? (
-              <a href={caso.link} {...ext(caso.link)}>
-                {(caso.linkLabel ?? 'Open').toUpperCase()} ↗
-              </a>
-            ) : (
-              <span />
+          <dl className="ps-hero-facts">
+            <div>
+              <dt>Role</dt>
+              <dd>{caso.role}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{caso.status.text}</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>{caso.stack.slice(0, 3).join(', ')}</dd>
+            </div>
+            {caso.link && (
+              <div>
+                <dt>Link</dt>
+                <dd>
+                  <a href={caso.link} {...ext(caso.link)}>
+                    {caso.linkLabel ?? 'Open'} ↗
+                  </a>
+                </dd>
+              </div>
             )}
-          </nav>
+          </dl>
         </section>
 
-        {/* 02 · Overview: name and role, what it is, the scope of work; then a small and a big picture */}
-        <section id="ps-overview" className="ps-sheet ps-over">
+        {/* 02 · Overview: what it is, the scope of work; then a small and a big picture */}
+        <section className="ps-sheet ps-over">
           <div className="ps-head">
             <h3 className="ps-big">
-              PROJECT {caso.name.toUpperCase()}
-              <br />
-              ROLE {caso.role.toUpperCase()}
+              OVERVIEW
             </h3>
             <div>
-              <h4>OVERVIEW</h4>
+              <h4>WHAT IT IS</h4>
               <p>{caso.blurb}</p>
             </div>
             <div>
@@ -208,7 +180,7 @@ export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onC
         )}
 
         {/* 04 · Decisions: one picture full bleed, the decisions scattered over it */}
-        <section id="ps-decisions" className="ps-sheet ps-mood">
+        <section className="ps-sheet ps-mood">
           {mood && (
             <img className="ps-mood-bg" src={mood.src} alt="" loading="lazy" />
           )}
@@ -235,7 +207,7 @@ export function ProjectCard({ caso, onClose, nav, onGo }: { caso: CaseStudy; onC
         </section>
 
         {/* 05 · Engineering: how it was built, then every decision with its reason */}
-        <section id="ps-engineering" className="ps-sheet ps-eng">
+        <section className="ps-sheet ps-eng">
           <div className="ps-head">
             <h3 className="ps-big">
               ENGINEERING
