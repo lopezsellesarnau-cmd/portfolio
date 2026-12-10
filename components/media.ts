@@ -19,10 +19,10 @@ const OWN: Record<string, Pic[]> = {
     { src: `${HILO}wide-2-family-app.webp`, ...WIDE, title: 'The family app' },
   ],
   stackd: [
-    { src: `${STACKD}wide-1-overview.webp`, ...WIDE, title: 'Overview' },
-    { src: `${STACKD}wide-2-components.webp`, ...WIDE, title: 'The components' },
-    { src: `${STACKD}wide-3-store.webp`, ...WIDE, title: 'A component' },
-    { src: '/design/stackd-launch.webp', w: 2400, h: 1350, title: 'Launch' },
+    { src: `${STACKD}components-wall.webp`, ...WIDE, title: 'The components' },
+    { src: `${STACKD}shop-phones.webp`, ...WIDE, title: 'Product grid, product page and order tracker' },
+    { src: `${STACKD}atelier.webp`, ...WIDE, title: 'Atelier, a shop dashboard' },
+    { src: `${STACKD}lookbook.webp`, ...WIDE, title: 'Lookbook and swatch fan' },
   ],
 }
 
