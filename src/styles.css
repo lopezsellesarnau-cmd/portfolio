@@ -1700,12 +1700,9 @@ html, body, #root { background: #F2F2F0; color: #141310; }
 
 /* ---------- 18 dic: mobile ---------- */
 @media (max-width: 640px) {
-  /* project cards in the scroll story: light frosted box, dark ink, readable over the face */
+  /* project cards in the scroll story: faint light box, dark ink; the face and stickers stay visible */
   .tl-body {
-    background: rgba(242, 242, 240, 0.88) !important;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 8px 30px rgba(20, 19, 16, 0.12);
+    background: rgba(242, 242, 240, 0.45) !important; /* low: the face shows through */
   }
   .about-body { font-size: 14px; line-height: 1.4; max-width: 92vw; }
   /* work rows: name and meta stacked, arrow on the right, nothing wider than the screen */
