@@ -6,6 +6,7 @@ import rehypeRaw from 'rehype-raw'
 import { SOCIAL_ICONS } from './SocialIcons'
 import { WORKS, SECTION_COVERS, SOCIALS, type WorkListItem, type WorkSection, type WorksLang } from '../data/works'
 import { getWorkDoc } from '../data/workDocs'
+import LoopVideo from './LoopVideo'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -73,7 +74,7 @@ function SectionCard({
       <div className="wk-card-cover">
         {cover && !coverError ? (
           cover.endsWith('.mp4') ? (
-            <video src={cover} autoPlay muted loop playsInline onError={() => setCoverError(true)} />
+            <LoopVideo src={cover} onError={() => setCoverError(true)} />
           ) : (
             <img src={cover} alt="" onError={() => setCoverError(true)} />
           )
@@ -209,7 +210,7 @@ function WorkDetail({
         <div className="sd-media">
           {banner && !mediaError ? (
             banner.endsWith('.mp4') ? (
-              <video src={banner} autoPlay muted loop playsInline onError={() => setMediaError(true)} />
+              <LoopVideo src={banner} onError={() => setMediaError(true)} />
             ) : (
               <img src={banner} alt={title} onError={() => setMediaError(true)} />
             )
