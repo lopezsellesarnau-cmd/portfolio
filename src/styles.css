@@ -1697,3 +1697,24 @@ html, body, #root { background: #F2F2F0; color: #141310; }
   position: absolute; top: 18px; right: 18px; color: #fff; font-size: 14px;
   background: none; border: 1px solid rgba(255,255,255,.25); padding: 8px 12px; cursor: pointer;
 }
+
+/* ---------- 18 dic: mobile ---------- */
+@media (max-width: 640px) {
+  /* project cards in the scroll story: light frosted box, dark ink, readable over the face */
+  .tl-body {
+    background: rgba(242, 242, 240, 0.88) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(20, 19, 16, 0.12);
+  }
+  .about-body { font-size: 14px; line-height: 1.4; max-width: 92vw; }
+  /* work rows: name and meta stacked, arrow on the right, nothing wider than the screen */
+  .wk-line-btn { grid-template-columns: minmax(0, 1fr) auto !important; row-gap: 4px !important; }
+  .wk-line-name { grid-column: 1; grid-row: 1; }
+  .wk-line-meta { grid-column: 1; grid-row: 2; flex-wrap: wrap; min-width: 0; }
+  .wk-line-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .wk-card { min-width: 0; }
+  /* project page: Back on the right */
+  .sd-head .sd-close { margin-left: auto; }
+  .sd-player { padding: 0; }
+}

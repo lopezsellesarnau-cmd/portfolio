@@ -1,13 +1,10 @@
 import { motion } from 'framer-motion'
 import { SOCIAL_ICONS } from './SocialIcons'
+import { SOCIALS } from '../data/works'
 import { FOCUS_POINTS } from '../data/focusPoints'
 
 
-const SOCIAL_LINKS = [
-  { id: 'pinterest', label: 'Pinterest', href: 'https://www.pinterest.com/lopezsellesarnau/' },
-  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/arnau_l_s' },
-  { id: 'x', label: 'X', href: 'https://x.com/ArnauSelles' },
-]
+const SOCIAL_LINKS = SOCIALS
 
 // 履历数据（双语）。英文为译稿，可按需润色。
 interface ResumeGroup {
