@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 // A silent looping video that iPhone Safari will autoplay:
 // muted is set on the element itself (React's muted prop does not write the attribute),
 // the poster shows at once, and the file only downloads when it is about to come on screen.
-export default function LoopVideo({ src, onError }: { src: string; onError?: () => void }) {
+// eager: load from the start instead of waiting to come near the screen (the first card's video).
+export default function LoopVideo({ src, onError, eager = false }: { src: string; onError?: () => void; eager?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [near, setNear] = useState(false)
+  const [near, setNear] = useState(eager)
   const poster = src.replace(/\.mp4$/, '.jpg')
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export default function LoopVideo({ src, onError }: { src: string; onError?: () 
       loop
       playsInline
       autoPlay
-      preload="none"
+      preload={eager ? 'auto' : 'none'}
       onError={onError}
     />
   )

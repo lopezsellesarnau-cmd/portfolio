@@ -74,7 +74,7 @@ function SectionCard({
       <div className="wk-card-cover">
         {cover && !coverError ? (
           cover.endsWith('.mp4') ? (
-            <LoopVideo src={cover} onError={() => setCoverError(true)} />
+            <LoopVideo src={cover} eager={section.no === '01'} onError={() => setCoverError(true)} />
           ) : (
             <img src={cover} alt="" onError={() => setCoverError(true)} />
           )
