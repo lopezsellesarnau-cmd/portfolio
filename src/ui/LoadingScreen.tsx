@@ -18,6 +18,11 @@ export default function LoadingScreen() {
   useEffect(() => {
     if (progress >= 100) setReached(true)
   }, [progress])
+  // never keep the page behind the loader for long, even if a file stalls
+  useEffect(() => {
+    const t = setTimeout(() => setReached(true), 9000)
+    return () => clearTimeout(t)
+  }, [])
 
   // 到过 100% 后：停留片刻 → 淡出 → 卸载（一次性，锁定不受后续进度变化影响）
   useEffect(() => {

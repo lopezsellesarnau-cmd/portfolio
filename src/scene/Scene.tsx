@@ -1,10 +1,21 @@
-import { Suspense, useMemo, useRef, useEffect, type MutableRefObject } from 'react'
+import { Component, Suspense, type ReactNode, useMemo, useRef, useEffect, type MutableRefObject } from 'react'
 import { useThree, useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { EffectComposer, Bloom, DepthOfField, SMAA } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import Env from './Env'
 import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
+
+// The lighting file is optional: if it is slow or fails, the model still shows.
+class Optional extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 
 useGLTF.preload(`${import.meta.env.BASE_URL}models/me.glb`)
 
@@ -82,7 +93,7 @@ function Lights() {
 
   return (
     <>
-      <Env
+      <Optional><Suspense fallback={null}><Env
         intensity={c.envIntensity}
         rotationX={0}
         rotationY={0}
@@ -90,7 +101,7 @@ function Lights() {
         asBackground={false}
         bgIntensity={0.4}
         bgBlur={0}
-      />
+      /></Suspense></Optional>
       <hemisphereLight args={[c.hemiSky, c.hemiGround, c.hemiIntensity]} />
       <directionalLight
         position={c.keyPos}
