@@ -29,13 +29,23 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
     title: 'What I build',
     entries: [
       {
-        period: 'Machine learning · Open source',
-        place: 'F1 Strategy Agent',
-        role: 'Race strategy from real Formula 1 lap data',
-        points: [
-          'Predicts lap time from tyre compound, wear and lap, tested on a Grand Prix it never saw',
-          'Error cut from 2.30 s to 0.72 s by predicting the delta to the base pace',
-          'Then simulates pit strategy on a real-traced circuit. ML is where I want to grow next',
+        period: 'Machine learning · 3D',
+        place: 'F1 Strategy Agent & Dream House',
+        groups: [
+          {
+            heading: 'F1 Strategy Agent',
+            sub: 'Open source',
+            items: [
+              'Race strategy from real Formula 1 lap data: lap-time error cut from 2.30 s to 0.72 s',
+              'Then simulates pit strategy on a real-traced circuit. ML is where I want to grow next',
+            ],
+          },
+          {
+            heading: 'Dream House',
+            sub: 'Design → 3D',
+            link: 'https://dream-house-vert.vercel.app',
+            items: ['A wooden house I designed in Figma, turned into a 3D model you can spin in the browser'],
+          },
         ],
       },
       {
