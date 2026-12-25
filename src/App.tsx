@@ -25,7 +25,7 @@ const COPY = (() => {
   const en = {
     title: 'Arnau Lopez',
     paragraphs: [
-      "I'm Arnau, a product engineer: I design it and I build it. I take an idea from the first sketch in Figma to a shipped app: the flows, the interface, the motion and the code behind it, with AI inside where it helps. Now building Hilo, StackD and Mundi.",
+      "I'm Arnau, a product engineer and creative technologist. I design and build apps, and I make the videos and 3D that show them. From the first sketch in Figma to a shipped app, then the edit in CapCut and the model in Blender. Now building Hilo, StackD and Mundi.",
     ],
   }
   return { en, zh: en }
