@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnau Lopez · Product videos for apps and SaaS</title>
+<meta name="description" content="Short product videos for apps and SaaS: screen recordings, UI motion and 3D, edited with music or voiceover. No face on camera.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { --ink: #141310; --muted: rgba(20, 19, 16, .6); --line: rgba(20, 19, 16, .14); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #F2F2F0; color: var(--ink); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 24px 80px; }
+  header { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  header a { text-decoration: none; }
+  .hero { padding: 18vh 0 12vh; }
+  .hero p.k { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 18px; }
+  .hero h1 { font-weight: 400; font-size: clamp(36px, 6vw, 72px); line-height: 1.02; letter-spacing: -.02em; max-width: 14ch; }
+  .hero p.s { margin-top: 22px; font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 46ch; }
+  .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .reel figure { position: relative; }
+  .reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #e4e4e1; border-radius: 6px; }
+  .reel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 8px; font-size: 13px; }
+  .reel figcaption span { color: var(--muted); }
+  section.cols { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; border-top: 1px solid var(--line); margin-top: 72px; padding-top: 18px; }
+  section.cols h2 { font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .list b { display: block; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+  .list p { font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .plain p { font-size: 15px; line-height: 1.5; max-width: 52ch; }
+  .plain p + p { margin-top: 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .links a { font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; }
+  .links a:hover { background: var(--ink); color: #F2F2F0; }
+  @media (max-width: 760px) {
+    .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    section.cols, .list { grid-template-columns: 1fr; }
+    .hero { padding: 12vh 0 8vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="/">Arnau Lopez</a><span>Product Engineer &amp; Creative Technologist</span></header>
+
+  <div class="hero">
+    <p class="k">Product videos</p>
+    <h1>Short videos for apps and SaaS</h1>
+    <p class="s">Screen recordings, UI motion and 3D, edited with music or voiceover. No face on camera, the product is the star. I build software too, so I can set up the exact screen a video needs.</p>
+  </div>
+
+  <div class="reel">
+    <figure><video src="videos/stackd-01.mp4" poster="videos/stackd-01.jpg" muted loop playsinline preload="none"></video><figcaption>StackD 01 <span>Blender, 3D</span></figcaption></figure>
+    <figure><video src="videos/dream-house.mp4" poster="videos/dream-house.jpg" muted loop playsinline preload="none"></video><figcaption>Dream House <span>Design to 3D</span></figcaption></figure>
+    <figure><video src="videos/bot-mac.mp4" poster="videos/bot-mac.jpg" muted loop playsinline preload="none"></video><figcaption>StackD Bot <span>Mac app</span></figcaption></figure>
+    <figure><video src="videos/mundi.mp4" poster="videos/mundi.jpg" muted loop playsinline preload="none"></video><figcaption>Mundi <span>3D game, iOS</span></figcaption></figure>
+    <figure><video src="videos/bot-fury.mp4" poster="videos/bot-fury.jpg" muted loop playsinline preload="none"></video><figcaption>Bot Fury <span>3D component</span></figcaption></figure>
+    <figure><video src="videos/card-swap.mp4" poster="videos/card-swap.jpg" muted loop playsinline preload="none"></video><figcaption>Card swap <span>E-commerce UI</span></figcaption></figure>
+    <figure><video src="videos/mundi-01.mp4" poster="videos/mundi-01.jpg" muted loop playsinline preload="none"></video><figcaption>Mundi <span>3D world</span></figcaption></figure>
+    <figure><video src="videos/chrome-mobile.mp4" poster="videos/chrome-mobile.jpg" muted loop playsinline preload="none"></video><figcaption>Chrome word <span>React component</span></figcaption></figure>
+    <figure><video src="videos/code-track.mp4" poster="videos/code-track.jpg" muted loop playsinline preload="none"></video><figcaption>Cursor trace <span>Desk film</span></figcaption></figure>
+    <figure><video src="videos/let-it-snow-02.mp4" poster="videos/let-it-snow-02.jpg" muted loop playsinline preload="none"></video><figcaption>StackD Snow <span>Mac app, desk film</span></figcaption></figure>
+  </div>
+
+  <section class="cols">
+    <h2>What I make</h2>
+    <div class="list">
+      <div><b>Launch reel</b><p>A short edit for a launch or a new feature, with editorial type and transitions. 9:16 or square.</p></div>
+      <div><b>Desk film</b><p>Your app filmed on a real Mac or iPhone, with light and slow camera moves.</p></div>
+      <div><b>3D product film</b><p>Your product or logo in 3D, turning on a clean background.</p></div>
+    </div>
+  </section>
+
+  <section class="cols">
+    <h2>About</h2>
+    <div class="plain">
+      <p>I'm Arnau, a product engineer. I build apps and UI components (Hilo on the App Store, StackD), and I make the videos that show them.</p>
+      <p>Tools: CapCut, Blender, OpenSCAD, Figma, React. My own content gets 160K monthly views on Pinterest.</p>
+    </div>
+  </section>
+
+  <section class="cols">
+    <h2>Work with me</h2>
+    <div class="plain">
+      <p>Have an app or SaaS and want a short video for a launch, ads or social? Send me a message.</p>
+      <div class="links">
+        <a href="https://contra.com/arnau_lopez_selles_bdjorqf6">Contra</a>
+        <a href="https://www.linkedin.com/in/arnau-lopez-selles/">LinkedIn</a>
+        <a href="https://x.com/ArnauSelles">X</a>
+        <a href="https://www.instagram.com/arnau_l_s">Instagram</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  // play a clip only while it is on screen
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.25 })
+  document.querySelectorAll('video').forEach((v) => io.observe(v))
+</script>
+</body>
+</html>

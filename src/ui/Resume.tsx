@@ -52,8 +52,16 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
         period: 'Pinterest · Instagram · X',
         place: 'Content creator',
         role: 'I post my work, my lifestyle and how I build things',
-        points: ['80k+ monthly views on Pinterest'],
-        groups: [{ links: SOCIAL_LINKS }],
+        points: ['160K monthly views on Pinterest'],
+        groups: [
+          {
+            heading: 'Product videos',
+            sub: 'CapCut · Blender',
+            link: '/ugc/',
+            items: ['Short videos of apps and products: screen, motion and 3D, no face on camera'],
+          },
+          { links: SOCIAL_LINKS },
+        ],
       },
       {
         period: 'Game · In development',

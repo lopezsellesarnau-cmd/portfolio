@@ -141,10 +141,10 @@ export default function App() {
       {/* 首屏装饰：发丝内框 + 四角定位标 + 角标元数据（随滚动淡出） */}
       <motion.div className="hero-chrome" style={{ opacity: heroChromeOpacity }} aria-hidden="true">
         <div className="hero-meta hm-tl">
-          <span>Product Engineer</span>
+          <span>Product Engineer &amp; Creative Technologist</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Design · Code · Ship</div>
+        <div className="hero-meta hm-bl">Design · Code · Video · 3D</div>
         <div className="hero-meta hm-right">Based in Amsterdam</div>
       </motion.div>
 
