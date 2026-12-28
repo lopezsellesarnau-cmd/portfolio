@@ -5,7 +5,7 @@ kind: Compliance SaaS
 category: Products
 status: May to Oct 2026
 banner: /works/aithority/banner.webp
-role: Cofounder & full-stack developer
+role: Full-Stack Developer
 stack: [Next.js, Node, Turso, Microsoft Graph, Claude Haiku]
 link: https://www.aithority.com.es
 linkLabel: Open the landing

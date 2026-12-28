@@ -29,8 +29,8 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
     title: 'What I build',
     entries: [
       {
-        period: 'Machine learning · 3D',
-        place: 'F1 Strategy Agent & Dream House',
+        period: 'Machine learning · Game',
+        place: 'F1 Strategy Agent & Mundi',
         groups: [
           {
             heading: 'F1 Strategy Agent',
@@ -41,10 +41,9 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
             ],
           },
           {
-            heading: 'Dream House',
-            sub: 'Design → 3D',
-            link: 'https://dream-house-vert.vercel.app',
-            items: ['A wooden house I designed in Figma, turned into a 3D model you can spin in the browser'],
+            heading: 'Mundi',
+            sub: 'iPhone game · TestFlight',
+            items: ['Ten tiny planets, each with one real engineering problem to solve by playing'],
           },
         ],
       },
@@ -64,29 +63,29 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
         ],
       },
       {
-        period: 'Game · In development',
-        place: 'Mundi',
-        role: 'Real engineering problems on tiny planets',
+        period: 'Wearable · Prototype',
+        place: 'Staky',
+        role: 'A small friend you wear, with a face that changes',
         points: [
-          'Ten planets, each with one problem to solve: wind power, cooling, load balancing, solar',
-          'three.js inside an iPhone app, in TestFlight',
+          'A stone-shaped case, a round screen and 32 fabric faces',
+          'I design the product, the brand and the videos',
+        ],
+        groups: [
+          {
+            heading: 'Join the waitlist',
+            link: 'https://www.stackd.codes/staky',
+          },
         ],
       },
       {
-        period: 'Products',
-        place: 'Hilo, Staky & StackD',
+        period: 'Products · Live',
+        place: 'Hilo & StackD',
         groups: [
           {
             heading: 'Hilo',
-            sub: 'Cofounder & CTO',
+            sub: 'Design & Development',
             link: 'https://apps.apple.com/app/id6822277860',
             items: ['The family app for looking after grandparents, live on the App Store'],
-          },
-          {
-            heading: 'Staky',
-            sub: 'Founder',
-            link: 'https://www.stackd.codes/staky',
-            items: ['A small friend you wear, with a face that changes. Prototype in progress, waitlist open'],
           },
           {
             heading: 'StackD',

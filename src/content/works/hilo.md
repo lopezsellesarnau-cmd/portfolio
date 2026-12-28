@@ -5,7 +5,7 @@ kind: iPhone App
 category: Products
 status: Live on the App Store
 banner: /works/hilo/banner.webp
-role: Cofounder & CTO · Product Engineer
+role: Design & Development
 stack: [Expo, React Native, TypeScript, Supabase, Claude API, Stripe]
 link: https://apps.apple.com/app/id6822277860
 linkLabel: Open on the App Store
