@@ -1,24 +1,24 @@
 ---
 title: Mundi
-tagline: A puzzle game on tiny planets
+tagline: Real engineering problems on tiny planets
 kind: iPhone Game
 category: Products
-status: In development
+status: In TestFlight
 banner: /works/mundi/banner.webp
 role: Game design · Product Engineer
-stack: [Swift, RealityKit, three.js prototypes]
+stack: [three.js, JavaScript, Swift, Blender]
 ---
 
-A puzzle game on tiny planets. A steel ball rolls across each world and solves 30 problems per planet: light the bulb, program the robot, water the gardens, balance the scale.
+A game about the data centre behind an AI, told on tiny planets. Each planet has its own landscape and one real problem to solve: train a model, keep it running on wind through the night, cool it, share the load, link the planets by laser.
 
 ## About
 
-Every planet is small but rich, and every zone has a purpose: a ramp to jump, a boardwalk to cross a pond, a camp to stop at, a cave that keeps problems inside. The jungle comes first; snow peaks and an autumn forest follow.
+Ten planets so far: a meadow, an autumn forest, snow, lavender fields, the Costa Blanca, Tuscany, Iceland and more. Solve the problem and a portal opens to the next one.
 
 ## Why
 
-A game where the problems are the world: you learn logic, loops and flow by moving a ball across a planet, not by reading a lesson.
+You learn how things work by fixing them: binary search by finding a broken cable, load balancing by keeping everyone served, solar power by spacing the panels.
 
 ## How it's built
 
-Each planet and each problem card is prototyped in the browser with three.js, approved, then rebuilt for iPhone with Swift and RealityKit.
+Each planet is built in the browser with three.js, then packed into an iPhone app. Many of the solutions are the greener ones: wind, outside air, panels out of each other's shade.

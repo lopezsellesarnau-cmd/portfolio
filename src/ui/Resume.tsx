@@ -52,7 +52,7 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
         period: 'Pinterest · Instagram · X',
         place: 'Content creator',
         role: 'I post my work, my lifestyle and how I build things',
-        points: ['160K monthly views on Pinterest'],
+        points: ['200K monthly views on Pinterest'],
         groups: [
           {
             heading: 'Product videos',
@@ -66,21 +66,27 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
       {
         period: 'Game · In development',
         place: 'Mundi',
-        role: 'A puzzle game on tiny planets',
+        role: 'Real engineering problems on tiny planets',
         points: [
-          'A steel ball rolls across each world and solves 30 problems per planet',
-          'Swift and RealityKit, for iPhone',
+          'Ten planets, each with one problem to solve: wind power, cooling, load balancing, solar',
+          'three.js inside an iPhone app, in TestFlight',
         ],
       },
       {
-        period: 'Products · Live',
-        place: 'Hilo & StackD',
+        period: 'Products',
+        place: 'Hilo, Staky & StackD',
         groups: [
           {
             heading: 'Hilo',
             sub: 'Cofounder & CTO',
             link: 'https://apps.apple.com/app/id6822277860',
             items: ['The family app for looking after grandparents, live on the App Store'],
+          },
+          {
+            heading: 'Staky',
+            sub: 'Founder',
+            link: 'https://www.stackd.codes/staky',
+            items: ['A small friend you wear, with a face that changes. Prototype in progress, waitlist open'],
           },
           {
             heading: 'StackD',

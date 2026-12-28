@@ -256,7 +256,7 @@ function WorkDetail({
         <section key={s.title} className="sd-sec">
           <h2>{s.title}</h2>
           <div className="sd-prose">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={{ video: ({ src }) => <LoopVideo src={String(src)} /> }}>
               {s.text}
             </ReactMarkdown>
           </div>

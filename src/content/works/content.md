@@ -3,7 +3,7 @@ title: Content
 tagline: My work, my lifestyle and how I build things
 kind: Creator
 category: Content
-status: 160K monthly views on Pinterest
+status: 200K monthly views on Pinterest
 banner: /works/covers/content.mp4
 role: Content creator
 ---

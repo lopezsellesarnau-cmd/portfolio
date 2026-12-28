@@ -1715,3 +1715,13 @@ html, body, #root { background: #F2F2F0; color: #141310; }
   .sd-head .sd-close { margin-left: auto; }
   .sd-player { padding: 0; }
 }
+
+/* videos and posts inside a project page (Staky) */
+.sd-sec:has(.sd-reel) .sd-prose { max-width: none; }
+.sd-reel { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.sd-reel-post { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.sd-reel figure { margin: 0; }
+.sd-reel video, .sd-reel img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #1a1a19; }
+.sd-reel-post video, .sd-reel-post img { aspect-ratio: 4 / 5; }
+.sd-reel figcaption { padding-top: 6px; font-size: 12px; color: rgba(255,255,255,.55); }
+@media (max-width: 900px) { .sd-reel, .sd-reel-post { grid-template-columns: repeat(2, minmax(0,1fr)); } }

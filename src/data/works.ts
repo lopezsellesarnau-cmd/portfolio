@@ -67,9 +67,10 @@ const EN: WorksLang = {
       id: 'products',
       no: '01',
       title: 'Products',
-      tagline: 'Hilo · StackD · Mundi · Aithority',
+      tagline: 'Hilo · Staky · StackD · Mundi · Aithority',
       items: [
         { name: 'Hilo', meta: 'iPhone App', tags: ['Live'], slug: 'hilo' },
+        { name: 'Staky', meta: 'Wearable', tags: ['Prototype'], slug: 'staky' },
         { name: 'StackD', meta: 'Component Store', tags: ['Live'], slug: 'stackd' },
         { name: 'Mundi', meta: 'iPhone Game', tags: ['In development'], slug: 'mundi' },
         { name: 'Aithority', meta: 'Compliance SaaS', tags: ['2026'], slug: 'aithority' },
@@ -91,7 +92,7 @@ const EN: WorksLang = {
       no: '03',
       title: 'Content',
       tagline: 'Pinterest · Instagram · X · LinkedIn · Contra',
-      items: [{ name: 'Content', meta: 'My work, lifestyle and how I build', tags: ['80k+ / month'], slug: 'content' }],
+      items: [{ name: 'Content', meta: 'My work, lifestyle and how I build', tags: ['200K / month'], slug: 'content' }],
     },
   ],
 }
