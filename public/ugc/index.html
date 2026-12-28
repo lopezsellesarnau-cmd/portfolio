@@ -21,6 +21,7 @@
   .reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .reel figure { position: relative; }
   .reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #e4e4e1; border-radius: 6px; }
+  .reel video.fit { object-fit: contain; background: #000; } /* 4:5 clip, keep its text */
   .reel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 8px; font-size: 13px; }
   .reel figcaption span { color: var(--muted); }
   section.cols { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; border-top: 1px solid var(--line); margin-top: 72px; padding-top: 18px; }
@@ -51,6 +52,11 @@
   </div>
 
   <div class="reel">
+    <figure><video src="/ugc/videos/staky-drop-02.mp4" poster="/ugc/videos/staky-drop-02.jpg" muted loop playsinline preload="none"></video><figcaption>Staky drop 02 <span>3D product film</span></figcaption></figure>
+    <figure><video src="/ugc/videos/staky-drop-01.mp4" poster="/ugc/videos/staky-drop-01.jpg" muted loop playsinline preload="none"></video><figcaption>Staky drop 01 <span>3D launch reel</span></figcaption></figure>
+    <figure><video src="/ugc/videos/staky-gloss.mp4" poster="/ugc/videos/staky-gloss.jpg" muted loop playsinline preload="none"></video><figcaption>Staky gloss finish <span>3D close-up</span></figcaption></figure>
+    <figure><video src="/ugc/videos/staky-layers.mp4" poster="/ugc/videos/staky-layers.jpg" muted loop playsinline preload="none"></video><figcaption>Staky layers <span>3D exploded view</span></figcaption></figure>
+    <figure><video class="fit" src="/ugc/videos/staky-faces.mp4" poster="/ugc/videos/staky-faces.jpg" muted loop playsinline preload="none"></video><figcaption>Staky faces <span>UI motion</span></figcaption></figure>
     <figure><video src="/ugc/videos/stackd-01.mp4" poster="/ugc/videos/stackd-01.jpg" muted loop playsinline preload="none"></video><figcaption>StackD 01 <span>Blender, 3D</span></figcaption></figure>
     <figure><video src="/ugc/videos/dream-house.mp4" poster="/ugc/videos/dream-house.jpg" muted loop playsinline preload="none"></video><figcaption>Dream House <span>Design to 3D</span></figcaption></figure>
     <figure><video src="/ugc/videos/bot-mini-app.mp4" poster="/ugc/videos/bot-mini-app.jpg" muted loop playsinline preload="none"></video><figcaption>StackD Bot <span>Mac app</span></figcaption></figure>
