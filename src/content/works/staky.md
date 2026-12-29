@@ -5,13 +5,22 @@ kind: Wearable
 category: Products
 status: Prototype in progress · waitlist open
 banner: /works/staky/two-finishes.mp4
-role: Founder · Product design · 3D · Video
+role: Founder · Brand design · 3D · Web · Video
 stack: [OpenSCAD, three.js, Next.js, Supabase, CapCut]
 link: https://www.stackd.codes/staky
 linkLabel: Join the waitlist
 ---
 
 A little character that hangs from your clothes on a carabiner. A stone-shaped case, a round screen and two eyes that look around and blink. It comes from StackD, where its eyes were born.
+
+## The brand
+
+<div class="sd-reel sd-reel-brand">
+<figure><img src="/works/staky/brand-logo.webp" alt="The Staky wordmark in glossy black" loading="lazy" /><figcaption>The name is the logo</figcaption></figure>
+<figure><img src="/works/staky/brand-chrome.webp" alt="The Staky wordmark in chrome on black" loading="lazy" /><figcaption>Chrome, for dark backgrounds</figcaption></figure>
+<figure><img src="/works/staky/brand-faces.webp" alt="Twenty fabric faces, each with two eyes" loading="lazy" /><figcaption>Fabrics as the colour palette</figcaption></figure>
+<figure><img src="/works/staky/brand-shot.webp" alt="A white Staky with a sunset knit face" loading="lazy" /><figcaption>On the product</figcaption></figure>
+</div>
 
 ## Videos
 

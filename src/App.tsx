@@ -25,7 +25,7 @@ const COPY = (() => {
   const en = {
     title: 'Arnau Lopez',
     paragraphs: [
-      "I'm Arnau, a product engineer and creative technologist. I design and build apps, and I make the videos and 3D that show them. From the first sketch in Figma to a shipped app, then the edit in CapCut and the model in Blender. Now building Staky, Hilo, StackD and Mundi.",
+      "I'm Arnau, a brand designer who also develops. I create the name, the logo and the look of a product, then I build it in code and make the videos that launch it. I studied graphic design and learned to code by making my own products. Now building Staky and StackD.",
     ],
   }
   return { en, zh: en }
@@ -141,7 +141,7 @@ export default function App() {
       {/* 首屏装饰：发丝内框 + 四角定位标 + 角标元数据（随滚动淡出） */}
       <motion.div className="hero-chrome" style={{ opacity: heroChromeOpacity }} aria-hidden="true">
         <div className="hero-meta hm-tl">
-          <span>Product Engineer &amp; Creative Technologist</span>
+          <span>Brand Designer &amp; Design Engineer</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
         <div className="hero-meta hm-bl">Design · Code · Video · 3D</div>

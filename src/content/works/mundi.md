@@ -5,7 +5,7 @@ kind: iPhone Game
 category: Products
 status: In TestFlight
 banner: /works/mundi/banner.webp
-role: Game design · Product Engineer
+role: Game design · 3D · Code
 stack: [three.js, JavaScript, Swift, Blender]
 ---
 
