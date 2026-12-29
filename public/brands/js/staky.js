@@ -66,10 +66,14 @@ export function makeFace() {
   const eyeMat = new THREE.MeshBasicMaterial({ toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), W = 5.2, H = 10.3
   const s = new THREE.Shape(); s.absarc(0, H / 2 - W / 2, W / 2, 0, Math.PI); s.absarc(0, -H / 2 + W / 2, W / 2, Math.PI, Math.PI * 2); s.closePath()
   const eyes = [-1, 1].map((k) => { const e = new THREE.Mesh(new THREE.ShapeGeometry(s, 24), eyeMat); e.position.set(k * 6.23, -.6, .12); e.renderOrder = 1; e.userData.x = k * 6.23; g.add(e); return e })
+  // a few faces wear stars instead of pills: two, or one star and one pill
+  const pillGeo = eyes[0].geometry, star = new THREE.Shape(), v = Array.from({ length: 10 }, (_, i) => new THREE.Vector2(0, i % 2 ? 2.75 : 5.7).rotateAround(new THREE.Vector2(), -i * Math.PI / 5))
+  v.forEach((p, i) => { const to = (q) => p.clone().lerp(q, Math.min(.48, 1.3 / p.distanceTo(q))), a = to(v[(i + 9) % 10]), b = to(v[(i + 1) % 10]); i ? star.lineTo(a.x, a.y) : star.moveTo(a.x, a.y); star.quadraticCurveTo(p.x, p.y, b.x, b.y) }); star.closePath()
+  const starGeo = new THREE.ShapeGeometry(star, 8), STARS = { 'ombre-berry': [1, 1], 'mohair-star': [1, 1], glow: [1, 0] }
   let want = ''
   return {
     group: g,
-    wear(file, eye) { want = file; new THREE.TextureLoader().load(`/brands/fabric/${file}.webp`, (t) => { if (want !== file) return t.dispose(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map?.dispose(); mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; eyes.forEach((e) => { e.visible = eye !== 'own' }); if (eye !== 'own') eyeMat.color.set(eye) }) },
+    wear(file, eye) { want = file; new THREE.TextureLoader().load(`/brands/fabric/${file}.webp`, (t) => { if (want !== file) return t.dispose(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map?.dispose(); mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; eyes.forEach((e, i) => { e.visible = eye !== 'own'; e.geometry = STARS[file]?.[i] ? starGeo : pillGeo }); if (eye !== 'own') eyeMat.color.set(eye) }) },
     look(x, y, lid) { for (const e of eyes) { e.position.x = e.userData.x + x * 2.5; e.position.y = -.6 + y * 2.1; e.scale.y = lid } },
   }
 }
