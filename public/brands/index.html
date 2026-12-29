@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnau Lopez · Brands, from first sketch to launch</title>
+<meta name="description" content="Three brands I designed and built: Staky, StackD and Mundi. Logo, colour, 3D, code and launch videos, with the process behind them.">
+<meta property="og:title" content="Arnau Lopez · Brands, from first sketch to launch"><meta property="og:description" content="Staky, StackD and Mundi: logo, colour, 3D, code and launch videos, with the process behind them."><meta property="og:image" content="https://www.arnau-lopez.com/brands/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="#staky">Staky</a><a href="#stackd">StackD</a><a href="#mundi">Mundi</a><a href="/ugc">Videos</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="hero">
+  <div class="word" aria-hidden="true">Brands</div>
+  <canvas id="me" role="img" aria-label="A 3D portrait of Arnau with stickers of his projects on his face"></canvas>
+  <div class="hero-row">
+    <h1>I design brands and build them, from the first sketch to the launch video.</h1>
+    <p>Three of them are on this page. I made the name, the logo, the 3D, the code and the reels. They look back at you.</p>
+  </div>
+</section>
+
+<nav class="index" aria-label="Brands">
+  <a href="#staky"><b>Staky</b><span>Name, wordmark, 3D product, site, reels</span><i>Wearable</i></a>
+  <a href="#stackd"><b>StackD</b><span>Identity, mascot, 70+ components, store</span><i>Component store</i></a>
+  <a href="#mundi"><b>Mundi</b><span>World design, characters, 3D, game</span><i>iPhone game</i></a>
+</nav>
+
+<!-- STAKY -->
+<section class="brand staky" id="staky">
+  <div class="stage">
+    <div class="corner tl up">Staky</div><div class="corner tr up">A small friend you wear</div>
+    <canvas id="staky3d" role="img" aria-label="Staky in 3D: a stone-shaped case with a round fabric face and two eyes that follow the cursor"></canvas>
+    <img class="chrome" src="/brands/img/staky-chrome.webp" alt="Staky wordmark in chrome" width="1400" height="549">
+    <div class="pick up" id="finish" role="group" aria-label="Finish"><button data-f="black" aria-pressed="true">Black</button><button data-f="white" aria-pressed="false">White</button></div>
+  </div>
+
+  <div class="pad">
+    <div class="say"><h2>The eyes never change. The fabric around them does.</h2>
+      <p>I wanted Staky to feel like a streetwear label, not a gadget. So the name is the logo, puffed up like a balloon, the case is cut like a broken stone, and the mood comes from what it wears.</p></div>
+
+    <h3>Palette</h3>
+    <div class="swatches" data-copy><button style="--c:#08111f"></button><button style="--c:#22406b"></button><button style="--c:#7f9bc0"></button><button style="--c:#d3deeb"></button><button style="--c:#f3f1ec"></button></div>
+    <p class="note">Blue is the background. The colour comes from 32 fabrics. <span class="fine">Pick one and Staky wears it.</span></p>
+    <div class="faces" id="faces" role="group" aria-label="Fabric faces"></div>
+
+    <h3>Posts</h3>
+    <div class="posts">
+      <img src="/brands/img/staky-01-cover.webp" alt="Post: black Staky with the chrome wordmark" loading="lazy" width="864" height="1080">
+      <img src="/brands/img/staky-02-worn.webp" alt="Post: Staky hanging from a pair of jeans" loading="lazy" width="864" height="1080">
+      <img src="/brands/img/staky-03-edition.webp" alt="Post: white Staky, Drop 01 edition" loading="lazy" width="864" height="1080">
+      <img src="/brands/img/staky-04-pair.webp" alt="Post: two friends on stone steps, each wearing a Staky" loading="lazy" width="864" height="1080">
+      <img src="/brands/img/staky-05-form.webp" alt="Post: the form of Staky with its measurements" loading="lazy" width="864" height="1080">
+      <img src="/brands/img/staky-06-end.webp" alt="Post: close-up of a blue wood-grain face" loading="lazy" width="864" height="1080">
+    </div>
+    <p class="note">Product and layouts are mine. The two photos with people were made with AI.</p>
+  </div>
+
+  <div class="process">
+    <div class="p-view"><canvas id="process" role="img" aria-label="3D model of the case at each step of the design"></canvas>
+      <div class="pick up" id="mode" role="group" aria-label="View"><button data-m="wire" aria-pressed="true">Wireframe</button><button data-m="solid" aria-pressed="false">Solid</button><button data-m="stone" aria-pressed="false">Finish</button></div>
+      <label class="open up" hidden>Take it apart<input type="range" id="open" min="0" max="100" value="100"></label>
+    </div>
+    <div class="p-side">
+      <h2>From a line of code to a stone</h2>
+      <div class="tabs" id="steps" role="group" aria-label="Design steps"></div>
+      <p id="stepText"></p>
+      <pre id="stepCode" tabindex="0"></pre>
+      <p class="fine">From the real OpenSCAD files, shortened to fit. Drag the model to turn it.</p>
+    </div>
+  </div>
+
+  <div class="pad"><h3>Reels</h3></div>
+  <div class="reels" data-reels="staky-drop-02|Drop 02;staky-drop-01|Drop 01;staky-gloss|Gloss finish;staky-layers|Layers;staky-faces|32 faces|fit"></div>
+  <div class="pad"><a class="go" href="https://www.stackd.codes/staky">See the live site</a></div>
+</section>
+
+<!-- STACKD -->
+<section class="brand stackd" id="stackd">
+  <div class="stage">
+    <div class="corner tl up">StackD</div><div class="corner tr up">Animated interface components</div>
+    <div class="serif" aria-hidden="true">StackD</div>
+    <canvas id="bot" class="up2" role="img" aria-label="The StackD Bot, a furry character that follows the cursor"></canvas>
+    <div class="pick up" id="shape" role="group" aria-label="Bot shape"></div>
+  </div>
+  <div class="pad">
+    <div class="say"><h2>A quiet store, and one furry thing that isn't.</h2>
+      <p>Paper, ink and a serif, so the components do the talking. The Bot carries all the colour. It is the mascot, and Staky's two eyes were born here.</p></div>
+    <h3>Palette</h3>
+    <div class="swatches" data-copy><button style="--c:#f2f2f0"></button><button style="--c:#e4e4e1"></button><button style="--c:#141310"></button><button style="--c:#0b0b0a"></button></div>
+    <p class="note">Paper and ink for the store. <span class="fine">Pick a colour and the Bot grows new fur.</span></p>
+    <div class="furs" id="furs" role="group" aria-label="Bot colours"></div>
+    <img class="wide" src="/works/stackd/banner.webp" alt="StackD components laid out around the logo" loading="lazy" width="2000" height="1125">
+    <h3>Reels</h3>
+  </div>
+  <div class="reels" data-reels="bot-fury|Bot Fury;card-swap|Card swap;bot-mini-app|Bot for Mac;chrome-mobile|Chrome word;let-it-snow-02|Snow for Mac;code-track|Cursor trace"></div>
+  <div class="pad"><a class="go" href="https://www.stackd.codes">Open the store</a></div>
+</section>
+
+<!-- MUNDI -->
+<section class="brand mundi" id="mundi">
+  <div class="stage">
+    <div class="corner tl up">Mundi</div><div class="corner tr up">Real engineering on tiny planets</div>
+    <div class="planet"><img id="planet" src="/brands/img/world-1.webp" alt="Planet 1, the meadow" width="520" height="520"></div>
+    <div class="pname"><b id="pname">Meadow</b><span id="pjob">Train a model on one GPU</span></div>
+  </div>
+  <div class="pad">
+    <div class="worlds" id="worlds" role="group" aria-label="Planets"></div>
+    <h3>Palette</h3>
+    <div class="swatches" id="mundiPal" data-copy></div>
+    <p class="note">Every planet has its own palette, <span class="fine">sampled here from the planet above.</span></p>
+    <div class="say"><h2>Ten places, one small green friend.</h2>
+      <p>Each planet is a different landscape with one real problem to fix: wind power, cooling, load balancing, a broken cable. The Bot, the round ground and the light stay the same, so ten very different places still feel like one world.</p></div>
+    <h3>Reels</h3>
+  </div>
+  <div class="reels" data-reels="mundi|The first planet;mundi-01|The willow"></div>
+</section>
+
+<section class="work">
+  <h2>What I can make for you</h2>
+  <dl>
+    <div><dt>Brand system</dt><dd>Logo, colour, type, motion and simple rules, in Figma and in code.</dd></div>
+    <div><dt>Launch video</dt><dd>15 to 30 seconds of your product: idea, 3D or screen animation, edit, and versions for social.</dd></div>
+    <div><dt>Landing page</dt><dd>Designed and built, with motion or 3D when it helps people understand the product.</dd></div>
+    <div><dt>Full launch</dt><dd>All of it together, made by one person, so everything looks and moves the same way.</dd></div>
+  </dl>
+  <p class="note">These three brands are my own products, so every decision on this page is mine and I can explain it.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Have a product that needs a brand?</h2>
+  <a class="go" href="https://contra.com/arnau_lopez_selles_bdjorqf6">Start a project on Contra</a>
+  <nav class="up"><a href="https://www.linkedin.com/in/arnau-lopez-selles/">LinkedIn</a><a href="https://www.instagram.com/arnau_l_s">Instagram</a><a href="https://x.com/ArnauSelles">X</a><a href="/ugc">Videos</a><a href="/cv.pdf">CV</a><a href="/">Portfolio</a></nav>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/brands/js/main.js"></script>
+</body>
+</html>

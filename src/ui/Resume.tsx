@@ -72,6 +72,11 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
         ],
         groups: [
           {
+            heading: 'Brand work',
+            link: '/brands/',
+            items: ['Staky, StackD and Mundi: logo, colour, 3D and the process'],
+          },
+          {
             heading: 'Join the waitlist',
             link: 'https://www.stackd.codes/staky',
           },
