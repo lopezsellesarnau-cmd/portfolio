@@ -97,7 +97,7 @@ scene3d($('process'), async (canvas) => {
   canvas.onpointermove = (e) => { if (!drag) return; ry += (e.clientX - drag[0]) * .009; rx = Math.max(-.9, Math.min(.9, rx + (e.clientY - drag[1]) * .006)); drag = [e.clientX, e.clientY] }
   canvas.onpointerup = canvas.onpointercancel = () => { drag = null }
   return { renderer, scene, camera,
-    fit(a) { const vh = Math.max(3 / .66, 3.1 / a); camera.position.set(0, a < 1 ? -.55 : -.12, vh / 2 / Math.tan(THREE.MathUtils.degToRad(13)) + .4) },
+    fit(a) { const vh = Math.max(3 / .66, (a < 1 ? 3.75 : 3.1) / a); camera.position.set(0, a < 1 ? -.55 : -.12, vh / 2 / Math.tan(THREE.MathUtils.degToRad(13)) + .4) },
     tick(dt) {
       if (!drag && !still) ry += dt * (layers.length ? Math.cos(sway += dt * .5) * .12 : .22)
       if (layers.length) { open = ease(open, $('open').value / 100, 5, dt); layers.forEach((l, i) => { l.position.z = l.userData.z + OFF[i] * open }); turn.userData.inner.position.z = turn.userData.z - 20 * open }
