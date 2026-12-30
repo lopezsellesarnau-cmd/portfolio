@@ -4,7 +4,7 @@ tagline: Animated interface components, in React and Figma
 kind: Component Store
 category: Products
 status: Live at stackd.codes
-banner: /works/stackd/bot.mp4
+banner: /works/stackd/banner.webp
 role: Founder · Design Engineer
 stack: [React, TypeScript, Tailwind, Next.js, Figma Plugin API, MCP]
 link: https://www.stackd.codes

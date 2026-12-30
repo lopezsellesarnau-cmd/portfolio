@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aithority · Arnau Lopez</title>
+<meta name="description" content="EU AI Act compliance for companies that use AI">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css"><link rel="stylesheet" href="/home/home.css">
+</head>
+<body class="case">
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="/#work">Work</a><a href="/ugc/">Videos</a><a href="/cv.pdf">CV</a><a href="/#contact">Contact</a></nav></header>
+<main>
+<h1>Aithority</h1>
+<p class="lead">EU AI Act compliance for companies that use AI</p>
+<dl class="facts"><div><dt>My part</dt><dd>Full-Stack Developer</dd></div><div><dt>Built with</dt><dd>Next.js, Node, Turso, Microsoft Graph, Claude Haiku</dd></div><div><dt>Status</dt><dd>May to Oct 2026</dd></div></dl>
+<img class="cover" src="/works/aithority/banner.webp" alt="Aithority">
+<section><h2>In short</h2><div class="text"><p>EU AI Act compliance for companies that use AI in hiring, credit or biometrics. It inventories every system, classifies its Annex III risk and produces dated evidence a client will accept. Accepted into Lanzadera, in Spain.</p>
+<a class="go" href="https://www.aithority.com.es">Open the landing</a></div></section>
+<section><h2>About</h2><div class="text"><p>Connect Microsoft 365, Google Workspace or an AI provider's admin key; the systems are created for you, the risk class is suggested and a person confirms. Then a PDF the company can send to its client.</p></div></section>
+<section><h2>Why</h2><div class="text"><p>Startups and scale-ups using AI need to know whether they comply with the EU AI Act. Our audits flagged tools like Cursor and some AI models as compliance risks. Tested with companies in the accelerator; I ran the founder conversations myself.</p></div></section>
+<section><h2>How it's built</h2><div class="text"><p>I built the product, the UI, the classification and the backend: Next.js, Node, the Microsoft 365 and Google Workspace admin APIs, Claude Haiku for a suggested class, and Turso.</p></div></section>
+<section><h2>Decisions</h2><div class="text"><h3>Time to value was over seven minutes</h3><p>Cut to a three-step onboarding: connect a workspace, the system is created, the AI suggests a class and a person confirms.</p>
+<h3>The engine suggests, a human confirms</h3><p>Selling fully automatic compliance would fail the first serious legal question.</p>
+<h3>Departments vanished on every reload</h3><p>Render's disk is wiped on every redeploy. Instead of a bigger plan, the database moved to Turso.</p></div></section>
+</main>
+<a class="next" href="/work/ukraine/"><b>Ukraine War Tracker</b><span>Next project</span></a>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .25 })
+document.querySelectorAll('video[loop]').forEach((v) => { if (still) v.controls = true; else io.observe(v) })
+</script>
+</body>
+</html>

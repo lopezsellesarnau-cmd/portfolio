@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackD · Arnau Lopez</title>
+<meta name="description" content="Animated interface components, in React and Figma">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css"><link rel="stylesheet" href="/home/home.css">
+</head>
+<body class="case">
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="/#work">Work</a><a href="/ugc/">Videos</a><a href="/cv.pdf">CV</a><a href="/#contact">Contact</a></nav></header>
+<main>
+<h1>StackD</h1>
+<p class="lead">Animated interface components, in React and Figma</p>
+<dl class="facts"><div><dt>My part</dt><dd>Founder · Design Engineer</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Tailwind, Next.js, Figma Plugin API, MCP</dd></div><div><dt>Status</dt><dd>Live at stackd.codes</dd></div></dl>
+<img class="cover" src="/works/stackd/banner.webp" alt="StackD">
+<section><h2>In short</h2><div class="text"><p>A store of animated interface components in React and Tailwind, each one also a Figma file with its variants and states. Most of the code is free; the Figma files come with StackD Pro.</p>
+<a class="go" href="https://www.stackd.codes">Open the store</a></div></section>
+<section><h2>About</h2><div class="text"><p>The newest components are made for online shops: a lookbook with pages you turn, a product page, an order tracker and Atelier, a shop dashboard laid out like a fashion magazine. The Bot, with fur, is the mascot.</p></div></section>
+<section><h2>Why</h2><div class="text"><p>Designers and developers keep rebuilding the same small pieces of interface, and most free components look the same. I wanted a few with more care in the motion, ready in both Figma and code.</p></div></section>
+<section><h2>How it's built</h2><div class="text"><p>Solo. React, TypeScript and Tailwind with no other libraries. The store is Next.js on Vercel, with Polar for payments and Supabase for downloads. I wrote the Figma plugins that build the files.</p></div></section>
+<section><h2>Decisions</h2><div class="text"><h3>Agents are customers too</h3><p>A shadcn registry and an MCP server serve the same components as the store. With a Pro key, a developer can ask Claude or Codex for a component and get the code without leaving the editor.</p>
+<h3>A page that turns like paper</h3><p>In the lookbook the fold follows your finger and the page stays tied to the spine. The shadows fade out before the page lands, so it never jumps.</p>
+<h3>Only what is on screen moves</h3><p>Parts of the store dropped to about 35 fps on a slowed-down processor. Previews now stop when they leave the screen, and the same test runs at 60.</p></div></section>
+</main>
+<a class="next" href="/work/hilo/"><b>Hilo</b><span>Next project</span></a>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .25 })
+document.querySelectorAll('video[loop]').forEach((v) => { if (still) v.controls = true; else io.observe(v) })
+</script>
+</body>
+</html>

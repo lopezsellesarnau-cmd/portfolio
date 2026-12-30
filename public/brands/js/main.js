@@ -9,6 +9,7 @@ const press = (box, b) => box.querySelectorAll('button').forEach((x) => x.setAtt
 const mouse = { x: innerWidth / 2, y: innerHeight * .4 }
 addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY }, { passive: true })
 function scene3d(canvas, setup) {
+  if (!canvas) return   // the home page has its own hero
   let api, building, raf = 0, last = 0, seen = false
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!api || !w) return; api.renderer.setSize(w, h, false); api.camera.aspect = w / h; api.fit?.(w / h); api.camera.updateProjectionMatrix() }
   const frame = (t) => {

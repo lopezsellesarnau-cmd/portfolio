@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 Strategy Agent · Arnau Lopez</title>
+<meta name="description" content="Race strategy from real Formula 1 lap data">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css"><link rel="stylesheet" href="/home/home.css">
+</head>
+<body class="case">
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="/#work">Work</a><a href="/ugc/">Videos</a><a href="/cv.pdf">CV</a><a href="/#contact">Contact</a></nav></header>
+<main>
+<h1>F1 Strategy Agent</h1>
+<p class="lead">Race strategy from real Formula 1 lap data</p>
+<dl class="facts"><div><dt>My part</dt><dd>Solo project</dd></div><div><dt>Built with</dt><dd>Python, FastF1, scikit-learn, pandas, SQLite</dd></div><div><dt>Status</dt><dd>Open source</dd></div></dl>
+<img class="cover" src="/works/f1/banner.webp" alt="F1 Strategy Agent">
+<section><h2>In short</h2><div class="text"><p>A race-strategy model trained on real Formula 1 lap data. It predicts lap time from tyre compound and wear, is evaluated on a Grand Prix it never saw, then simulates pit strategy on a real-traced circuit.</p>
+<a class="go" href="https://github.com/lopezsellesarnau-cmd/F1-Strategy-Agent">Open the repository</a></div></section>
+<section><h2>About</h2><div class="text"><p>A RandomForest trained on Jeddah and Bahrain 2023, evaluated on Suzuka. It renders a self-contained report with an animated pit-strategy race on the real Suzuka layout.</p></div></section>
+<section><h2>Why</h2><div class="text"><p>To learn machine learning on data I actually care about, and to film the build for social media. People watching asked for the code, so the repo went public. ML is where I want to grow next.</p></div></section>
+<section><h2>How it's built</h2><div class="text"><p>Python, the FastF1 API, pandas and scikit-learn. Later the same data fed a separate SQL pipeline with staging, marts, data-quality checks and CI.</p></div></section>
+<section><h2>Decisions</h2><div class="text"><h3>Predict the delta, not the lap time</h3><p>Raw lap time confuses a different circuit with tyre wear. Predicting the delta over each circuit's base pace cut the error from 2.30 s to 0.72 s.</p>
+<h3>Test on a race the model never saw</h3><p>Trained on two races, evaluated on a third: a real generalisation check, not the same race scored twice.</p></div></section>
+</main>
+<a class="next" href="/work/casa/"><b>Casa</b><span>Next project</span></a>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .25 })
+document.querySelectorAll('video[loop]').forEach((v) => { if (still) v.controls = true; else io.observe(v) })
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staky · Arnau Lopez</title>
+<meta name="description" content="A small friend you wear, with a face that changes">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css"><link rel="stylesheet" href="/home/home.css">
+</head>
+<body class="case">
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="/#work">Work</a><a href="/ugc/">Videos</a><a href="/cv.pdf">CV</a><a href="/#contact">Contact</a></nav></header>
+<main>
+<h1>Staky</h1>
+<p class="lead">A small friend you wear, with a face that changes</p>
+<dl class="facts"><div><dt>My part</dt><dd>Founder · Brand design · 3D · Web · Video</dd></div><div><dt>Built with</dt><dd>OpenSCAD, three.js, Next.js, Supabase, CapCut</dd></div><div><dt>Status</dt><dd>Prototype in progress · waitlist open</dd></div></dl>
+<video class="cover" src="/works/staky/desktop.mp4" poster="/works/staky/desktop.jpg" muted loop playsinline preload="none"></video>
+<section><h2>In short</h2><div class="text"><p>A little character that hangs from your clothes on a carabiner. A stone-shaped case, a round screen and two eyes that react when you move it, touch it or leave it alone. It comes from StackD, where its eyes were born.</p>
+<a class="go" href="https://www.stackd.codes/staky">Join the waitlist</a></div></section>
+<section><h2>The brand</h2><div class="text"><div class="sd-reel sd-reel-brand">
+<figure><img src="/works/staky/brand-logo.webp" alt="The Staky wordmark in glossy black" loading="lazy" /><figcaption>The name is the logo</figcaption></figure>
+<figure><img src="/works/staky/brand-chrome.webp" alt="The Staky wordmark in chrome on black" loading="lazy" /><figcaption>Chrome, for dark backgrounds</figcaption></figure>
+<figure><img src="/works/staky/brand-faces.webp" alt="Twenty fabric faces, each with two eyes" loading="lazy" /><figcaption>Fabrics as the colour palette</figcaption></figure>
+<figure><img src="/works/staky/brand-shot.webp" alt="A white Staky with a sunset knit face" loading="lazy" /><figcaption>On the product</figcaption></figure>
+</div></div></section>
+<section><h2>Videos</h2><div class="text"><div class="sd-reel">
+<figure><video src="/ugc/videos/staky-drop-02.mp4" poster="/ugc/videos/staky-drop-02.jpg" muted loop playsinline preload="none"></video><figcaption>Drop 02</figcaption></figure>
+<figure><video src="/ugc/videos/staky-drop-01.mp4" poster="/ugc/videos/staky-drop-01.jpg" muted loop playsinline preload="none"></video><figcaption>Drop 01</figcaption></figure>
+<figure><video src="/ugc/videos/staky-gloss.mp4" poster="/ugc/videos/staky-gloss.jpg" muted loop playsinline preload="none"></video><figcaption>Gloss finish</figcaption></figure>
+<figure><video src="/ugc/videos/staky-layers.mp4" poster="/ugc/videos/staky-layers.jpg" muted loop playsinline preload="none"></video><figcaption>Layers</figcaption></figure>
+</div></div></section>
+<section><h2>Posts</h2><div class="text"><div class="sd-reel sd-reel-post">
+<figure><img src="/works/staky/post-01.webp" alt="Meet Staky: a black stone-shaped case with a knitted mountain face" loading="lazy" /><figcaption>Meet Staky</figcaption></figure>
+<figure><video src="/works/staky/two-finishes.mp4" poster="/works/staky/two-finishes.jpg" muted loop playsinline preload="none"></video><figcaption>Two finishes</figcaption></figure>
+<figure><video src="/ugc/videos/staky-faces.mp4" poster="/ugc/videos/staky-faces.jpg" muted loop playsinline preload="none"></video><figcaption>32 faces</figcaption></figure>
+</div></div></section>
+<section><h2>Where it is now</h2><div class="text"><p>The case is designed and ready to print, 32 faces are drawn, the phone app is prototyped, and the landing page is live with a waitlist. Next is the first working prototype, planned for January 2027.</p></div></section>
+<section><h2>How it's made</h2><div class="text"><p>I designed the case in OpenSCAD and with a small rock generator I wrote. The faces are fabrics: knit, puffer, mohair, leopard. The same 3D model runs on the website and in the videos, so what you see on the page is what gets printed.</p></div></section>
+<section><h2>Decisions</h2><div class="text"><h3>The name is the logo</h3><p>No symbol, just the word, puffed up in glossy black, like a streetwear label.</p>
+<h3>The eyes react to your environment</h3><p>Two pills are the everyday eyes, so Staky is always easy to recognise. They change when something happens: they bounce when you walk, get dizzy when you shake it, and turn into stars when two Stakys bump. All with movement, touch and time, without an app or wifi.</p></div></section>
+</main>
+<a class="next" href="/work/stackd/"><b>StackD</b><span>Next project</span></a>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .25 })
+document.querySelectorAll('video[loop]').forEach((v) => { if (still) v.controls = true; else io.observe(v) })
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa · Arnau Lopez</title>
+<meta name="description" content="AI agents that check a rental listing before you pay the deposit">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brands/style.css"><link rel="stylesheet" href="/home/home.css">
+</head>
+<body class="case">
+<header class="top up"><a href="/">Arnau Lopez</a><nav><a href="/#work">Work</a><a href="/ugc/">Videos</a><a href="/cv.pdf">CV</a><a href="/#contact">Contact</a></nav></header>
+<main>
+<h1>Casa</h1>
+<p class="lead">AI agents that check a rental listing before you pay the deposit</p>
+<dl class="facts"><div><dt>My part</dt><dd>Backend, data &amp; agents</dd></div><div><dt>Built with</dt><dd>TypeScript, Node, NVIDIA Nemotron, Zetaris, Catastro API</dd></div><div><dt>Status</dt><dd>Hackathon, team of three</dd></div></dl>
+<video class="cover" src="/works/casa/demo.mp4" poster="/works/casa/poster.jpg" controls playsinline preload="none"></video>
+<section><h2>In short</h2><div class="text"><p>Before you pay the deposit on a flat in Spain, Casa checks the listing: the size against Catastro, the price against the official rent index, the deposit and fees against the law, and signs of a scam.</p>
+<a class="go" href="https://github.com/lopezsellesarnau-cmd/before-you-pay">Open the repository</a></div></section>
+<section><h2>About</h2><div class="text"><p>A planner agent sends each check to a specialist agent (size, price, law, photos, scams), and a critic agent goes over every finding. If confidence is low, it asks a person to review.</p></div></section>
+<section><h2>Why</h2><div class="text"><p>Renters find out the flat is smaller, or the fees are illegal, after they have paid. The data to check it is public, but nobody checks it by hand.</p></div></section>
+<section><h2>How it's built</h2><div class="text"><p>Built in six days for the Open Agent Hackathon 2026 with Juna Han and Ayoub Arramdani, a remote team. My part: the backend, the data and the agents, in TypeScript and Node, with Nemotron through NVIDIA NIM.</p></div></section>
+<section><h2>Decisions</h2><div class="text"><h3>The critic drops anything without a source</h3><p>Every finding needs a quote or a data source. With the real model, the critic caught an invented guarantee and explanations with no citation.</p>
+<h3>The price is checked on the real size</h3><p>The demo flat was listed as 72 m²; Catastro says 56. On the real size the rent was 25.9 €/m², above the district's 75th percentile.</p></div></section>
+</main>
+<a class="next" href="/work/aithority/"><b>Aithority</b><span>Next project</span></a>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .25 })
+document.querySelectorAll('video[loop]').forEach((v) => { if (still) v.controls = true; else io.observe(v) })
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ tagline: A small friend you wear, with a face that changes
 kind: Wearable
 category: Products
 status: Prototype in progress · waitlist open
-banner: /works/staky/two-finishes.mp4
+banner: /works/staky/desktop.mp4
 role: Founder · Brand design · 3D · Web · Video
 stack: [OpenSCAD, three.js, Next.js, Supabase, CapCut]
 link: https://www.stackd.codes/staky
