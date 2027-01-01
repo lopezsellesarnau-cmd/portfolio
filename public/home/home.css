@@ -48,3 +48,4 @@
 .next { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: clamp(50px, 8vw, 110px); padding: 26px var(--pad) 34px; background: #0b0b0a; color: var(--paper); text-decoration: none; } .next b { font-weight: 500; font-size: clamp(40px, 7vw, 104px); letter-spacing: -.045em; line-height: 1; }
 @media (max-width: 760px) { .case section { grid-template-columns: minmax(0, 1fr); } .sd-reel, .sd-reel-post { grid-template-columns: repeat(2, 1fr); } .sd-reel-brand { grid-template-columns: 1fr; } }
 .case .whole { max-height: 88svh; object-fit: contain; background: #fff; }
+.case p + .sd-reel, .case .sd-reel + p { margin-top: 20px; }

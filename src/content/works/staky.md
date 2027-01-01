@@ -4,7 +4,9 @@ tagline: A small friend you wear, with a face that changes
 kind: Wearable
 category: Products
 status: Prototype in progress · waitlist open
-banner: /works/staky/desktop.mp4
+banner: /works/staky/nicer-face-desktop.mp4
+video: /works/staky/nicer-face-desktop.mp4
+poster: /works/staky/nicer-face-desktop.jpg
 role: Founder · Brand design · 3D · Web · Video
 stack: [OpenSCAD, three.js, Next.js, Supabase, CapCut]
 link: https://www.stackd.codes/staky
@@ -15,29 +17,32 @@ A little character that hangs from your clothes on a carabiner. A stone-shaped c
 
 ## The brand
 
+Everything is black and white, so the face is the only colour. Big Helvetica, short lines and a lot of empty space.
+
 <div class="sd-reel sd-reel-brand">
-<figure><img src="/works/staky/brand-logo.webp" alt="The Staky wordmark in glossy black" loading="lazy" /><figcaption>The name is the logo</figcaption></figure>
-<figure><img src="/works/staky/brand-chrome.webp" alt="The Staky wordmark in chrome on black" loading="lazy" /><figcaption>Chrome, for dark backgrounds</figcaption></figure>
-<figure><img src="/works/staky/brand-faces.webp" alt="Twenty fabric faces, each with two eyes" loading="lazy" /><figcaption>Fabrics as the colour palette</figcaption></figure>
-<figure><img src="/works/staky/brand-shot.webp" alt="A white Staky with a sunset knit face" loading="lazy" /><figcaption>On the product</figcaption></figure>
+<figure><img src="/works/staky/bw-logo.webp" alt="The Staky logo: a black stone with the name across it" loading="lazy" /><figcaption>The logo, black on white</figcaption></figure>
+<figure><img src="/works/staky/bw-logo-dark.webp" alt="The Staky logo in white on black" loading="lazy" /><figcaption>White on black</figcaption></figure>
+<figure><img src="/works/staky/brand-faces.webp" alt="Twenty fabric faces, each with two eyes" loading="lazy" /><figcaption>The faces bring the colour</figcaption></figure>
+<figure><img src="/works/staky/bw-product.webp" alt="Black Staky with a striped face, one star eye and one pill eye" loading="lazy" /><figcaption>On the product</figcaption></figure>
 </div>
 
 ## Videos
 
 <div class="sd-reel">
-<figure><video src="/ugc/videos/staky-drop-02.mp4"></video><figcaption>Drop 02</figcaption></figure>
-<figure><video src="/ugc/videos/staky-drop-01.mp4"></video><figcaption>Drop 01</figcaption></figure>
-<figure><video src="/ugc/videos/staky-gloss.mp4"></video><figcaption>Gloss finish</figcaption></figure>
-<figure><video src="/ugc/videos/staky-layers.mp4"></video><figcaption>Layers</figcaption></figure>
+<figure><video src="/ugc/videos/staky-nicer-face.mp4"></video><figcaption>Nicer face</figcaption></figure>
+<figure><video src="/ugc/videos/staky-many-faces.mp4"></video><figcaption>One face is not enough</figcaption></figure>
+<figure><video src="/ugc/videos/staky-somethings-missing.mp4"></video><figcaption>Something’s missing</figcaption></figure>
 </div>
 
-## Posts
+## Stills
 
 <div class="sd-reel sd-reel-post">
-<figure><img src="/works/staky/post-01.webp" alt="Meet Staky: a black stone-shaped case with a knitted mountain face" loading="lazy" /><figcaption>Meet Staky</figcaption></figure>
-<figure><video src="/works/staky/two-finishes.mp4"></video><figcaption>Two finishes</figcaption></figure>
-<figure><video src="/ugc/videos/staky-faces.mp4"></video><figcaption>32 faces</figcaption></figure>
+<figure><img src="/brands/img/staky-bw-01-shirt.webp" alt="A woman in white walks past a wall with a black Staky on the waistband: Nice shirt." loading="lazy" /><figcaption>Nice shirt</figcaption></figure>
+<figure><img src="/brands/img/staky-bw-02-face.webp" alt="White Staky with a red swirl face on black: Nicer face." loading="lazy" /><figcaption>Nicer face</figcaption></figure>
+<figure><img src="/brands/img/staky-bw-04-friends.webp" alt="Four friends by a car, each wearing a Staky: Makes friends." loading="lazy" /><figcaption>Makes friends</figcaption></figure>
 </div>
+
+The photos with people were made with AI.
 
 ## Where it is now
 
@@ -49,8 +54,8 @@ I designed the case in OpenSCAD and with a small rock generator I wrote. The fac
 
 ## Decisions
 
-### The name is the logo
-No symbol, just the word, puffed up in glossy black, like a streetwear label.
+### Black and white, with one colour
+The first version of the brand was blue and chrome, and it competed with the faces. Now everything else is black and white, so you look at the face first.
 
 ### The eyes react to your environment
 Two pills are the everyday eyes, so Staky is always easy to recognise. They change when something happens: they bounce when you walk, get dizzy when you shake it, and turn into stars when two Stakys bump. All with movement, touch and time, without an app or wifi.

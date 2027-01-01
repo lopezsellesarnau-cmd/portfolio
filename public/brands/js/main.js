@@ -81,7 +81,7 @@ setStep(2)
 
 scene3d($('process'), async (canvas) => {
   const { renderer, scene } = makeRenderer(canvas), camera = new THREE.PerspectiveCamera(26, 1, .05, 100), turn = new THREE.Group(); turn.scale.setScalar(MM); scene.add(turn)
-  const mats = { wire: new THREE.MeshBasicMaterial({ color: 0x9db8dc, wireframe: true, transparent: true, opacity: .32 }), solid: new THREE.MeshStandardMaterial({ color: 0x5f86ad, roughness: .75, envMapIntensity: .5 }), stone: stone('white') }
+  const mats = { wire: new THREE.MeshBasicMaterial({ color: 0xd0d0d0, wireframe: true, transparent: true, opacity: .32 }), solid: new THREE.MeshStandardMaterial({ color: 0x9a9a9a, roughness: .75, envMapIntensity: .5 }), stone: stone('white') }
   let layers = [], token = 0, open = 0, sway = 0, ry = -.6, rx = .12, drag = null
   const OFF = [-34, 2, 26, 46, 74]
   showStep = async () => {

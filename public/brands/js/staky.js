@@ -18,10 +18,10 @@ export const loadMesh = (name) => cache[name] ??= fetch(`/brands/3d/${name}.bin`
 })
 
 function studio() {
-  const s = new THREE.Scene(); s.background = new THREE.Color(0x16191e)
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x191919)
   const strip = (w, h, x, y, z, ry, rx = 0, c = 0xffffff) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); p.position.set(x, y, z); p.rotation.set(rx, ry, 0); s.add(p) }
-  strip(1.2, 14, -6, 0, 2, Math.PI / 2.4); strip(.6, 14, 6, 0, 1, -Math.PI / 2.2); strip(16, 1, 0, 6, -2, 0, Math.PI / 2.3); strip(16, 2.5, 0, -6, 3, 0, -Math.PI / 2.5, 0x9fb4d6)
-  strip(14, 1.8, 0, 1.4, 9, Math.PI); strip(.5, 12, -2.2, 0, 9, Math.PI); strip(3, 10, -7, 0, 7, Math.PI * .8); strip(3, 10, 7, 0, 7, -Math.PI * .8, 0, 0x9fb4d6)
+  strip(1.2, 14, -6, 0, 2, Math.PI / 2.4); strip(.6, 14, 6, 0, 1, -Math.PI / 2.2); strip(16, 1, 0, 6, -2, 0, Math.PI / 2.3); strip(16, 2.5, 0, -6, 3, 0, -Math.PI / 2.5, 0xb4b4b4)
+  strip(14, 1.8, 0, 1.4, 9, Math.PI); strip(.5, 12, -2.2, 0, 9, Math.PI); strip(3, 10, -7, 0, 7, Math.PI * .8); strip(3, 10, 7, 0, 7, -Math.PI * .8, 0, 0xb4b4b4)
   return s
 }
 
@@ -30,9 +30,9 @@ export function makeRenderer(canvas) {
   renderer.setClearColor(0, 0); renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.75 : 2)); renderer.toneMapping = THREE.NeutralToneMapping
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer)
   scene.environment = pm.fromScene(studio(), .02).texture; pm.dispose()
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xaab6c8, 1.3))
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b8b8, 1.3))
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-3, 4, 5); scene.add(key)
-  const rim = new THREE.DirectionalLight(0x6f8fff, 2.6); rim.position.set(4, 2, -3); scene.add(rim)
+  const rim = new THREE.DirectionalLight(0xffffff, 2.6); rim.position.set(4, 2, -3); scene.add(rim)
   return { renderer, scene }
 }
 
