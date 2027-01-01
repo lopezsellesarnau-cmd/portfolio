@@ -5,6 +5,8 @@ kind: iPhone Game
 category: Products
 status: In TestFlight
 banner: /works/mundi/banner.webp
+video: /ugc/videos/lost-book-desktop.mp4
+poster: /ugc/videos/lost-book-desktop.jpg
 role: Game design · 3D · Code
 stack: [three.js, JavaScript, Swift, Blender]
 ---
