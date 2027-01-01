@@ -61,13 +61,13 @@ pre { overflow: auto; height: 302px; padding: 16px; background: #040a14; color: 
 .serif { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); font: 400 29vw/1 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -.05em; }
 .furs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; } .furs button { width: 56px; height: 56px; border-radius: 50%; background: var(--c); transition: transform .3s cubic-bezier(.22,1,.36,1); } .furs button:hover { transform: scale(1.1); } .furs button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
 
-/* Mundi */
+/* The Lost Book */
 .mundi { background: #0a0a1f; color: #f1f0e6; padding-bottom: 120px; }
 .mundi .stage { background: radial-gradient(60% 55% at 50% 46%, color-mix(in srgb, var(--glow, #559c34) 34%, #0a0a1f), #0a0a1f 100%); transition: --glow .5s; }
 .planet { position: absolute; inset: 0; display: grid; place-items: center; } .planet img { width: min(74vw, 66svh, 620px); height: auto; animation: float 9s ease-in-out infinite; transition: opacity .25s, scale .5s cubic-bezier(.22,1,.36,1); } .planet img.out { opacity: 0; scale: .9; }
 @keyframes float { 0%, 100% { transform: translateY(-8px) rotate(-2deg); } 50% { transform: translateY(10px) rotate(2deg); } }
 .pname { position: absolute; left: var(--pad); right: var(--pad); bottom: 26px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; } .pname b { font-weight: 500; font-size: clamp(34px, 6vw, 88px); line-height: 1; letter-spacing: -.04em; } .pname span { text-align: right; }
-.worlds { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; } .worlds button { padding: 4%; border-radius: 14px; transition: background .25s; } .worlds button:hover { background: rgba(255,255,255,.07); } .worlds button[aria-pressed=true] { background: rgba(255,255,255,.14); } .worlds img { display: block; width: 100%; height: auto; }
+.worlds { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; } .worlds button { padding: 4%; border-radius: 14px; transition: background .25s; } .worlds button:hover { background: rgba(255,255,255,.07); } .worlds button[aria-pressed=true] { background: rgba(255,255,255,.14); } .worlds img { display: block; width: 100%; height: auto; }
 
 .work { padding: clamp(80px, 11vw, 160px) var(--pad); background: var(--paper); } .work dl { margin-top: 44px; border-top: 1px solid var(--line); } .work dl div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); } .work dt { font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.1; } .work dd { max-width: 46ch; }
 .contact { padding: clamp(80px, 11vw, 160px) var(--pad) 28px; background: #0b0b0a; color: var(--paper); --btn: var(--paper); --btnInk: #0b0b0a; } .contact h2 { font-size: clamp(42px, 8.4vw, 132px); letter-spacing: -.045em; line-height: .94; max-width: 10em; } .contact nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: clamp(80px, 12vw, 170px); } .contact nav a { text-underline-offset: 4px; }
@@ -79,7 +79,7 @@ pre { overflow: auto; height: 302px; padding: 16px; background: #040a14; color: 
   .index a { grid-template-columns: 1fr auto; } .index span { grid-row: 2; grid-column: 1 / -1; margin-top: -12px; font-size: 14px; }
   .say, .process, .work dl div { grid-template-columns: minmax(0, 1fr); } .work dl div { gap: 6px; }
   .corner.tr { max-width: 60vw; text-align: right; }
-  .posts { grid-template-columns: repeat(2, 1fr); } .faces { grid-template-columns: repeat(8, 1fr); } .worlds { grid-template-columns: repeat(5, 1fr); }
+  .posts { grid-template-columns: repeat(2, 1fr); } .faces { grid-template-columns: repeat(8, 1fr); } .worlds { grid-template-columns: repeat(4, 1fr); }
   .swatches button::after { left: 7px; font-size: 11px; } .chrome { width: 94vw; bottom: 92px; } .p-view { min-height: 530px; }
   .pname { display: block; } .pname span { display: block; text-align: left; margin-top: 6px; } #shape { max-width: calc(100vw - 24px); overflow-x: auto; justify-content: flex-start; }
 }

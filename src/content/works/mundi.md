@@ -1,6 +1,6 @@
 ---
-title: Mundi
-tagline: Real engineering problems on tiny planets
+title: The Lost Book
+tagline: A book lost its words, and tiny planets kept them
 kind: iPhone Game
 category: Products
 status: In TestFlight
@@ -9,16 +9,18 @@ role: Game design · 3D · Code
 stack: [three.js, JavaScript, Swift, Blender]
 ---
 
-A game about the data centre behind an AI, told on tiny planets. Each planet has its own landscape and one real problem to solve: train a model, keep it running on wind through the night, cool it, share the load, link the planets by laser.
+A small robot finds a book with missing words. Each planet is a page. You roll around the planet, find the words on paper slips and drag them into the text. When the page makes sense, you finish the job on the planet and turn to the next page.
 
-## About
+## The story
 
-Ten planets so far: a meadow, an autumn forest, snow, lavender fields, the Costa Blanca, Tuscany, Iceland and more. Solve the problem and a portal opens to the next one.
+There are eight pages: Morning, Night, Snow, Leaves, Travellers, Light, Red and Home. Each one continues the last, and in the end the pages come back together into one book.
 
 ## Why
 
-You learn how things work by fixing them: binary search by finding a broken cable, load balancing by keeping everyone served, solar power by spacing the panels.
+It started as a game called Mundi, with an engineering problem on every planet. I changed it so more people could enjoy it. Now it is about reading, and the ideas are still there inside the story: why a battery helps when the wind stops, how to find a broken cable, why you should keep more than one copy.
+
+There are always more words than gaps, and they all fit the grammar. So you can't just guess, you have to read.
 
 ## How it's built
 
-Each planet is built in the browser with three.js, then packed into an iPhone app. Many of the solutions are the greener ones: wind, outside air, panels out of each other's shade.
+The planets are made in the browser with three.js and then packed into an iPhone app. The brush strokes are not a filter. Each one is a small flat piece of paint in the 3D scene, placed by code.

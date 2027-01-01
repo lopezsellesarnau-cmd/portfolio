@@ -30,7 +30,7 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
     entries: [
       {
         period: 'Machine learning · Game',
-        place: 'F1 Strategy Agent & Mundi',
+        place: 'F1 Strategy Agent & The Lost Book',
         groups: [
           {
             heading: 'F1 Strategy Agent',
@@ -41,9 +41,9 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
             ],
           },
           {
-            heading: 'Mundi',
+            heading: 'The Lost Book',
             sub: 'iPhone game · TestFlight',
-            items: ['Ten tiny planets, each with one real engineering problem to solve by playing'],
+            items: ['A book lost its words. Eight painted planets, each one a page to explore, read and complete'],
           },
         ],
       },
@@ -74,7 +74,7 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = (
           {
             heading: 'Brand work',
             link: '/brands/',
-            items: ['Staky, StackD and Mundi: logo, colour, 3D and the process'],
+            items: ['Staky, StackD and The Lost Book: logo, colour, 3D and the process'],
           },
           {
             heading: 'Join the waitlist',
